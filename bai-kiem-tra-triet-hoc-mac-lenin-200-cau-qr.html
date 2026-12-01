@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Triết Học Mác - Lênin | 200 Câu Trắc Nghiệm</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --accent: #b91c1c;
+      --accent-light: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warning: #b45309;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #7f1d1d 100%);
+      color: #fff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Setup Screen */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .setup-card {
+      max-width: 760px;
+      margin: 24px auto;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .setup-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .setup-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-size: 0.9rem;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+
+    .choice-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .choice-btn small {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toolbar {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 90px;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.answered {
+      border-color: #cbd5e1;
+    }
+
+    .q-card.is-correct {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .q-card.is-wrong {
+      border-color: #fca5a5;
+      background: #fffcfc;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .flag-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: #fff;
+    }
+
+    .opt-item:hover:not(.locked) {
+      border-color: var(--primary-light);
+      background: #f8fafc;
+    }
+
+    .opt-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+
+    .opt-item.correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .opt-item.wrong {
+      border-color: var(--accent) !important;
+      background: var(--accent-light) !important;
+      color: #7f1d1d;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-item.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .opt-item.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .opt-item.wrong .opt-letter {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .feedback-msg {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .feedback-msg.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback-msg.err {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar {
+      position: sticky;
+      top: 88px;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 110px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+
+    .nav-dot {
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-dot:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-dot.done {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-dot.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .nav-dot.wrong {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .nav-dot.flagged::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #f59e0b;
+      border-radius: 50%;
+      position: absolute;
+      top: -2px;
+      right: -2px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot-sample {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Result Banner */
+    .result-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #fef2f2 100%);
+      border: 2px solid var(--primary-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 1rem;
+      color: #334155;
+      margin: 8px 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 40px;
+      gap: 12px;
+    }
+
+    /* Welcome Copyright Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popScale {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: popScale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+    }
+
+    .modal-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #7f1d1d 100%);
+      color: #fff;
+      padding: 26px 24px 22px;
+      position: relative;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .modal-brand {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-subtitle {
+      font-size: 0.88rem;
+      opacity: 0.9;
+    }
+
+    .modal-body {
+      padding: 24px 26px 28px;
+    }
+
+    .modal-desc {
+      color: #334155;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+
+    .qr-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid #dbeafe;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 0 auto 16px;
+      width: fit-content;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+    }
+
+    .qr-wrapper img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .qr-caption {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: 0.02em;
+    }
+
+    .zalo-box {
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .modal-enter-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .modal-enter-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.36);
+    }
+
+    .copyright-footer {
+      text-align: center;
+      padding: 18px 16px 28px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- WELCOME POPUP COPYRIGHT -->
+<div class="modal-overlay" id="welcomeModal">
+  <div class="modal-card">
+    <div class="modal-banner">
+      <div class="modal-badge">© Bản quyền hệ thống ôn thi</div>
+      <div class="modal-brand">DTH STUDY</div>
+      <div class="modal-subtitle">Tài liệu & Đề thi trắc nghiệm chất lượng cao</div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" style="margin-bottom: 14px;">
+        Chào mừng bạn đến với hệ thống ôn tập trắc nghiệm trực tuyến thuộc bản quyền của <strong>DTH STUDY</strong>.
+      </p>
+      <div class="qr-wrapper">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALsAAACvCAIAAAAqtTiwAAAQAElEQVR4AezaCbjd09U/cKXVAW2RKi01DxGztsQs0ZhiaKRBjDXEkCjVVtTcaKjp/ZeKWZug0rTmIDREEEIFIYaaOuugWtUqndT/8/q+737Pc+69555z7u961HPvs/yyh7XXXnvttdf+7nXM/0bfX58FWrHA/PP1/fVZoBUL9HlMK9bq451vvj6P6fOC1izQ5zGt2auPu89j+nygNQv0eUxr9urjfvt7TN8evb0s0Ocxb6/9ePtr0+cxb/89entp2Ocxb6/9ePtrU6XH1Oaa//3vf9dWWyr/+80/Q/zrG0q5KoOSSWBH6lQ+Zu2vv/564S9lBb354qmECDRRZCrUkq6eUw+VrNJjqGJ5looUfvWrX11zzTXnnHPOf7X49803/84+++yrr776F7/4BWn//Oc/CYyxzNITIsRwX2L/9re/zZgx4/LLL//d736nqlFXR9JOgZdffvnaa6+97rrr/vrXv+L5wx/+8L3vfW/69Omq0U0jTt+eEAmFTPrrX/+aEb71rW/9vzf/WjTkf7HhVVddZSOs7h//+Ef0JL8nGlbpMVSh06uvvnrTTTftsssuq6+++ogRI774xS+OHTv2K638ffnNvy996UsjR45cc801ibrlllv+/Oc/kx/qyYLL2FdeeeWoo44aOnTogQceuO222z799NOlq65g0t///ve77rrrHnvssdtuux1wwAFz587dcccd995775122unwww/nNHVD2quaKPSXv/zl1ltvzfJ33313NmzFfv/Da3VHHnkkhVdbbTV63njjjWxog9rTrYyqxmPogaz2tddeO+200+zBDTfcwI5aULoUWiKj/vWvf9nXqVOn7rfffsQqa3RcyCkL6KqAp5YK27ve9S7tqs899xwlnTwCn3jiiQsvvFCjLqRQS4Y4qXfffTdONG3atMMOO2zOnDl4VKdOnfrYY4/hUfU1PKRaR2nv9IuzLI0NBRRLFqEFNu2dDmm+kcCbb775oIMO+trXvhYbGsu2vuZtlSrwGBMjxhLkzzzzzNNPP/3FF1+kh0aUgm97FAmuADeVC84Ga0HdSqMPKmyGhEqLXmF/gQUWmH/++W28si48+SrUknmzc0axtZCTasZqxKwFKYfIqaO69lR9jcWZLzUuvvhix8MU6Uo7hlYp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" alt="Mã QR Zalo DTH STUDY" />
+        <span class="qr-caption">📱 Quét mã QR để kết nối Zalo</span>
+      </div>
+      <div class="zalo-box" style="margin-bottom: 18px; padding: 11px 14px; font-size: 0.92rem;">
+        <span>💬</span>
+        <span>Liên hệ Zalo để mua tài liệu ôn thi trọn bộ!</span>
+      </div>
+      <button type="button" class="modal-enter-btn" id="closeWelcomeBtn">
+        Vào làm bài ngay →
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">★</div>
+      <div>
+        <h1>TRẮC NGHIỆM TRIẾT HỌC MÁC - LÊNIN</h1>
+        <p>© DTH STUDY • Hệ thống ôn tập & thi thử trực tuyến (200 câu hỏi)</p>
+      </div>
+    </div>
+    <div class="header-stats hidden" id="headerStats">
+      <div class="stat-pill" id="timerPill">⏱️ <span id="timerText">45:00</span></div>
+      <div class="stat-pill">📝 Đã làm: <span id="progressText">0/0</span></div>
+      <div class="stat-pill hidden" id="liveScorePill">✅ Đúng: <span id="liveScoreText">0</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- SCREEN 1: SETUP -->
+  <div class="setup-card" id="setupScreen">
+    <h2 class="setup-title">Thiết lập bài kiểm tra</h2>
+    <p class="setup-sub">Chọn phạm vi chương, số lượng câu hỏi và chế độ làm bài phù hợp với mục tiêu ôn tập của bạn.</p>
+
+    <div class="form-group">
+      <label>1. Chọn phạm vi kiến thức:</label>
+      <div class="option-grid" id="chapterOptions">
+        <button type="button" class="choice-btn active" data-val="all">
+          Tất cả 3 Chương
+          <small>Tổng hợp 200 câu hỏi</small>
+        </button>
+        <button type="button" class="choice-btn" data-val="1">
+          Chương 1
+          <small>Triết học & vai trò (Câu 1–28)</small>
+        </button>
+        <button type="button" class="choice-btn" data-val="2">
+          Chương 2
+          <small>Chủ nghĩa DVBC (Câu 29–127)</small>
+        </button>
+        <button type="button" class="choice-btn" data-val="3">
+          Chương 3
+          <small>Chủ nghĩa DVLS (Câu 128–200)</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>2. Số lượng câu hỏi:</label>
+      <div class="option-grid" id="countOptions">
+        <button type="button" class="choice-btn" data-val="20">
+          20 Câu
+          <small>Kiểm tra nhanh (15 phút)</small>
+        </button>
+        <button type="button" class="choice-btn active" data-val="40">
+          40 Câu
+          <small>Đề thi chuẩn (45 phút)</small>
+        </button>
+        <button type="button" class="choice-btn" data-val="60">
+          60 Câu
+          <small>Đề thi mở rộng (60 phút)</small>
+        </button>
+        <button type="button" class="choice-btn" data-val="all">
+          Toàn bộ chương
+          <small>Ôn luyện tổng lực (Không giới hạn)</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>3. Chế độ làm bài:</label>
+      <div class="option-grid" id="modeOptions">
+        <button type="button" class="choice-btn active" data-val="practice">
+          Luyện tập (Xem đáp án ngay)
+          <small>Hiện đúng/sai ngay khi chọn</small>
+        </button>
+        <button type="button" class="choice-btn" data-val="exam">
+          Thi thử (Nộp bài chấm điểm)
+          <small>Tính giờ & chấm điểm cuối bài</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>4. Tùy chọn bổ sung:</label>
+      <div class="toggle-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleQuestions" checked />
+          Trộn thứ tự câu hỏi
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleOptions" />
+          Trộn thứ tự đáp án A, B, C, D
+        </label>
+      </div>
+    </div>
+
+    <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <button type="button" class="btn-primary" id="startBtn">🚀 Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: QUIZ -->
+  <div id="quizScreen" class="hidden">
+    <div id="resultBanner" class="result-box hidden">
+      <div class="score-big" id="finalScore">0.0 / 10</div>
+      <div class="score-sub" id="finalDetail">Bạn trả lời đúng 0/0 câu</div>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn-primary" id="retryWrongBtn">🔁 Làm lại các câu sai</button>
+        <button type="button" class="btn-secondary" id="restartSetupBtn">⚙️ Tạo đề mới</button>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <div>
+        <div class="toolbar">
+          <input type="text" class="search-box" id="searchInput" placeholder="🔍 Tìm nhanh nội dung câu hỏi..." />
+          <select id="filterSelect" class="search-box" style="max-width: 200px;">
+            <option value="all">Tất cả câu hỏi</option>
+            <option value="unanswered">Chưa trả lời</option>
+            <option value="flagged">Đang đánh dấu (cờ)</option>
+            <option value="wrong">Trả lời sai</option>
+          </select>
+          <button type="button" class="btn-secondary" id="backSetupBtn">← Đổi đề</button>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="pagination-bar" id="paginationBar">
+          <button type="button" class="btn-secondary" id="prevPageBtn">← Trang trước</button>
+          <span id="pageInfo" style="font-weight: 600; color: var(--text-muted);">Trang 1 / 1</span>
+          <button type="button" class="btn-secondary" id="nextPageBtn">Trang sau →</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar-title">
+          <span>Bảng câu hỏi</span>
+          <span id="navSummary" style="font-size: 0.8rem; color: var(--text-muted);">0/0</span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend">
+          <span><i class="dot-sample" style="background: var(--primary);"></i> Đã chọn</span>
+          <span><i class="dot-sample" style="background: var(--success);"></i> Đúng</span>
+          <span><i class="dot-sample" style="background: var(--accent);"></i> Sai</span>
+          <span><i class="dot-sample" style="background: #f59e0b;"></i> Đánh dấu</span>
+        </div>
+        <button type="button" class="btn-danger" id="submitBtn" style="width: 100%;">📩 Nộp bài & Chấm điểm</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+
+<footer class="copyright-footer">
+  © Bản quyền thuộc về <strong>DTH STUDY</strong> • Liên hệ Zalo để mua tài liệu ôn thi
+</footer>
+
+<script>
+
+  // Welcome Modal handler
+  const welcomeModal = document.getElementById('welcomeModal');
+  const closeWelcomeBtn = document.getElementById('closeWelcomeBtn');
+  if (closeWelcomeBtn && welcomeModal) {
+    closeWelcomeBtn.addEventListener('click', () => {
+      welcomeModal.classList.add('hidden');
+    });
+  }
+
+  const ALL_QUESTIONS = [{"id": 1, "ch": 1, "q": "Bộ phận giữ vai trò thế giới quan và phương pháp luận chung của chủ nghĩa Mác – Lênin là gì?", "opts": ["Triết học Mác – Lênin.", "Kinh tế chính trị Mác – Lênin.", "Chủ nghĩa xã hội khoa học.", "Cả ba bộ phận kia."], "ans": 0}, {"id": 2, "ch": 1, "q": "Bộ phận nào trong chủ nghĩa Mác – Lênin có chức năng làm sáng tỏ bản chất những quy luật chung nhất của mọi sự vận động, phát triển của thế giới?", "opts": ["Triết học Mác – Lênin.", "Kinh tế chính trị Mác – Lênin.", "Chủ nghĩa xã hội khoa học.", "Không có bộ phận nào giữ chức năng đó vì chủ nghĩa Mác – Lênin thuần túy là khoa học xã hội."], "ans": 0}, {"id": 3, "ch": 1, "q": "Chủ nghĩa Mác - Lênin hình thành và phát triển qua mấy giai đoạn?", "opts": ["2 giai đoạn.", "3 giai đoạn.", "4 giai đoạn.", "5 giai đoạn."], "ans": 0}, {"id": 4, "ch": 1, "q": "Nội dung phán đoán nào sau đây không phải là điều kiện, tiền đề khách quan của sự ra đời triết học Mác?", "opts": ["Điều kiện kinh tế - xã hội.", "Tiền đề lý luận.", "Tiền đề khoa học tự nhiên.", "Tài năng, phẩm chất của C.Mác và Ăngghen."], "ans": 3}, {"id": 5, "ch": 1, "q": "C.Mác và Ph.Ănghen đã kế thừa trực tiếp những tư tưởng triết học của triết gia nào?", "opts": ["Các triết gia thời cổ đại.", "L.Phoiơbắc và Hêghen.", "Hium và Béccoli.", "Các triết gia thời Phục hưng."], "ans": 1}, {"id": 6, "ch": 1, "q": "Tiền đề lý luận hình thành triết học Mác là gì?", "opts": ["Thế giới quan duy vật của L.Phoiơbắc và phép biện chứng của Hêghen.", "Thế giới quan duy vật của Hêghen và phép biện chứng của L. Phoiơbắc.", "Thế giới quan duy tâm của Hêghen và phương pháp siêu hình của L.Phoiơbắc.", "Thế giới quan duy tâm biện chứng của Heghen và chủ nghĩa duy vật siêu hình của L.Phoiơbắc."], "ans": 0}, {"id": 7, "ch": 1, "q": "Chủ nghĩa Mác ra đời vào thời gian nào?", "opts": ["Những năm 20 của thế kỷ XIX.", "Những năm 30 của thế kỷ XIX.", "Những năm 40 của thế kỷ XIX.", "Những năm 50 của thế kỷ XIX."], "ans": 2}, {"id": 8, "ch": 1, "q": "Quan điểm nào của L.Phoiơbắc đã ảnh hưởng đến lập trường thế giới quan của Mác?", "opts": ["Chủ nghĩa duy vật, vô thần.", "Quan niệm con người là một thực thể phi xã hội, mang những thuộc tính sinh học bẩm sinh.", "Xây dựng một thứ tôn giáo mới dựa trên tình yêu thương của con người.", "Phép biện chứng."], "ans": 0}, {"id": 9, "ch": 1, "q": "Những phát minh nào của khoa học tự nhiên nửa đầu thế kỷ XIX tác động đến sự hình thành triết học Mác? Chọn phán đoán sai.", "opts": ["Quy luật bảo toàn và chuyển hóa năng lượng.", "Thuyết tiến hóa.", "Học thuyết tế bào.", "Thuyết Tương đối rộng và thuyết Tương đối hẹp."], "ans": 3}, {"id": 10, "ch": 1, "q": "Ai là người kế thừa và phát triển chủ nghĩa Mác trong giai đoạn chủ nghĩa đế quốc?", "opts": ["V.I.Lênin.", "Xit-ta-lin.", "Béctanh.", "Mao Trạch Đông."], "ans": 0}, {"id": 11, "ch": 1, "q": "Thế giới quan là gì?", "opts": ["Là toàn bộ những quan niệm của con người về thế giới vật chất.", "Là toàn bộ những quan niệm của con người về siêu hình học.", "Thế giới quan là toàn bộ những quan điểm về thế giới và về vị trí của con người trong thế giới đó.", "Là toàn bộ những quan điểm con người về tự nhiên và xã hội."], "ans": 2}, {"id": 12, "ch": 1, "q": "Khoa học nào là hạt nhân của thế giới quan?", "opts": ["Triết học.", "Khoa học xã hội.", "Khoa học tự nhiên.", "Thần học."], "ans": 0}, {"id": 13, "ch": 1, "q": "Chủ nghĩa duy vật là gì?", "opts": ["Là những học thuyết triết học cho rằng vật chất, giới tự nhiên là cái sinh ra cùng với ý thức.", "Là học thuyết triết học cho rằng vật chất có trước, ý thức có sau, vật chất quyết định ý thức.", "Là những học thuyết triết học cho rằng ý thức là cái có trước vật chất, giới tự nhiên và quyết định vật chất, giới tự nhiên.", "Là những học thuyết triết học cho rằng vật chất, giới tự nhiên chỉ tồn tại trong ý thức con người."], "ans": 1}, {"id": 14, "ch": 1, "q": "Triết học là gì?", "opts": ["Là hệ thống quan niệm về con người và thế giới.", "Là hệ thống quan điểm lý luận chung nhất về thế giới và vị trí con người trong thế giới đó, là khoa học về những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy.", "Là hệ thống quan niệm, quan điểm của mỗi người về thế giới cũng như về vị trí, vai trò của họ trong thế giới đó.", "Là khoa học của mọi khoa học."], "ans": 1}, {"id": 15, "ch": 1, "q": "Triết học Mác - Lênin là gì?", "opts": ["Là khoa học của mọi khoa học.", "Là khoa học nghiên cứu những quy luật chung nhất của tự nhiên.", "Là khoa học nghiên cứu về con người.", "Triết học Mác - Lênin là hệ thống quan điểm duy vật biện chứng về tự nhiên, xã hội và tư duy - thế giới quan và phương pháp luận khoa học, cách mạng của giai cấp công nhân và nhân dân lao động trong nhận thức và cải tạo thế giới."], "ans": 3}, {"id": 16, "ch": 1, "q": "Đối tượng nghiên cứu của triết học Mác - Lênin là gì?", "opts": ["Nghiên cứu thế giới trong tính chỉnh thể của nó.", "Nghiên cứu thế giới siêu hình.", "Nghiên cứu những quy luật của tinh thần.", "Giải quyết mối quan hệ giữa vật chất và ý thức trên lập trường duy vật biện chứng và nghiên cứu những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy."], "ans": 3}, {"id": 17, "ch": 1, "q": "Tính giai cấp của triết học thể hiện ở đâu?", "opts": ["Thể hiện trong triết học phương tây.", "Thể hiện trong mọi trường phái triết học.", "Thể hiện trong một số hệ thống triết học.", "Thể hiện trong triết học Mác – Lênin."], "ans": 1}, {"id": 18, "ch": 1, "q": "Chức năng của triết học Mácxít là gì?", "opts": ["Chức năng làm cầu nối cho các khoa học.", "Chức năng khoa học của các khoa học.", "Chức năng thế giới quan và phương pháp luận.", "Chức năng giải thích thế giới."], "ans": 2}, {"id": 19, "ch": 1, "q": "Hai khái niệm \"triết học\" và \"thế giới quan\" liên hệ với nhau như thế nào?", "opts": ["Chúng đồng nhất với nhau, đều là hệ thống quan điểm về thế giới.", "Triết học không phải là toàn bộ thế giới quan mà là hạt nhân lý luận chung nhất của thế giới quan.", "Không phải mọi triết học đều là hạt nhân lý luận của thế giới quan mà chỉ có triết học Mác - Lênin mới là hạt nhân lý luận của thế giới quan.", "Chúng hoàn toàn khác nhau và không có quan hệ gì."], "ans": 1}, {"id": 20, "ch": 1, "q": "Triết học ra đời khi nào, ở đâu?", "opts": ["Vào khoảng thế kỷ VIII đến thế kỷ VI trước Công nguyên tại một số trung tâm văn minh Cổ đại của nhân loại như Trung Quốc, Ấn Độ, Hy Lạp.", "Vào thế kỷ thứ nhất trước Công nguyên tại Hy Lạp.", "Vào thế kỷ thứ nhất sau Công nguyên tại Trung Quốc và Ấn Độ.", "Vào đầu thế kỷ XIX tại Đức, Anh, Pháp."], "ans": 0}, {"id": 21, "ch": 1, "q": "Vấn đề cơ bản của triết học là gì?", "opts": ["Vấn đề mối quan hệ giữa thần và người.", "Vấn đề mối quan hệ giữa vật chất và ý thức.", "Vấn đề thế giới quan của con người.", "Vấn đề về con người."], "ans": 1}, {"id": 22, "ch": 1, "q": "Nội dung mặt thứ II của vấn đề cơ bản của triết học là gì?", "opts": ["Vật chất và ý thức cái nào có trước, cái nào có sau?", "Con người và thế giới sẽ đi về đâu?", "Bản chất của thế giới là vật chất hay ý thức?", "Con người có khả năng nhận thức được thế giới hay không?"], "ans": 3}, {"id": 23, "ch": 1, "q": "Nguồn gốc ra đời của chủ nghĩa duy tâm là gì?", "opts": ["Xuất phát từ sự xem xét phiến diện, tuyệt đối hóa, thần thánh hóa một mặt, một đặc tính nào đó của quá trình nhận thức như tâm linh, tinh thần, tình cảm.", "Xuất phát từ lợi ích của các giai cấp, tầng lớp áp bức, bóc lột nhân dân lao động.", "Do giới hạn trong nhận thức của các nhà triết học.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 24, "ch": 1, "q": "Quan điểm của chủ nghĩa duy tâm chủ quan?", "opts": ["Đại thi hào Nguyễn Du đã viết: “Cho hay trăm sự tại trời”.", "“Đức chúa trời đã sinh ra thế giới trong sáu ngày”.", "Tinh thần, ý thức của con người do “trời” ban cho.", "“Không có cái lý nào ngoài tâm”, “Ngoài tâm không có vật”."], "ans": 3}, {"id": 25, "ch": 1, "q": "Hệ thống triết học nào quan niệm sự vật là phức hợp của các cảm giác?", "opts": ["Chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy vật biện chứng.", "Chủ nghĩa duy tâm chủ quan.", "Chủ nghĩa duy tâm khách quan."], "ans": 2}, {"id": 26, "ch": 1, "q": "Quan điểm nào dưới đây của chủ nghĩa duy tâm khách quan?", "opts": ["Sự vật là sự phức hợp những cảm giác.", "Nguyễn Du viết: “...người buồn cảnh có vui đâu bao giờ”.", "“Ý niệm, tinh thần, ý niệm tuyệt đối tinh thần thế giới là cái có trước thế giới vật chất”.", "“Không có cái lý nào ngoài tâm”; “Ngoài tâm không có vật”."], "ans": 2}, {"id": 27, "ch": 1, "q": "Chủ nghĩa duy vật bao gồm trường phái nào?", "opts": ["Chủ nghĩa duy vật cổ đại.", "Chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy vật biện chứng.", "Cả ba phán đoán kia đều đúng."], "ans": 3}, {"id": 28, "ch": 1, "q": "Đặc điểm chung của các nhà triết học duy tâm là gì?", "opts": ["Phủ nhận đặc tính tồn tại khách quan của vật chất.", "Thừa nhận sự tồn tại hiện thực của giới tự nhiên.", "Thừa nhận vật chất tồn tại khách quan.", "Không thừa nhận sự tồn tại của các sự vật, hiện tượng của thế giới."], "ans": 0}, {"id": 29, "ch": 2, "q": "Đặc điểm chung của quan niệm duy vật về vật chất ở thời kỳ cổ đại là gì?", "opts": ["Đồng nhất vật chất nói chung với nguyên tử.", "Đồng nhất vật chất với vật thể.", "Đồng nhất vật chất với năng lượng.", "Đồng nhất vật chất với ý thức."], "ans": 1}, {"id": 30, "ch": 2, "q": "Tính đúng đắn trong quan niệm về vật chất của các nhà triết học duy vật thời kỳ cổ đại là gì?", "opts": ["Xuất phát điểm từ chính các yếu tố vật chất để giải thích về thế giới vật chất.", "Lấy bản thân giới tự nhiên để giải thích về giới tự nhiên.", "Xuất phát từ kinh nghiệm thực tiễn.", "Cả ba phán đoán kia đều đúng."], "ans": 1}, {"id": 31, "ch": 2, "q": "Nhà triết học nào cho rằng cơ sở vật chất đầu tiên của thế giới là “nước”?", "opts": ["Ta-lét.", "Anaximen.", "Heraclit.", "Đêmôcrit."], "ans": 0}, {"id": 32, "ch": 2, "q": "Nhà triết học nào cho rằng “lửa” là thực thể đầu tiên của thế giới?", "opts": ["Ta-lét.", "Anaximen.", "Heraclit.", "Đêmôcrit."], "ans": 2}, {"id": 33, "ch": 2, "q": "Nhà triết học nào cho rằng “nguyên tử” là thực thể đầu tiên, quy định toàn bộ thế giới vật chất?", "opts": ["Ta-lét.", "Anaximen.", "Heraclit.", "Đêmôcrit."], "ans": 3}, {"id": 34, "ch": 2, "q": "Quan niệm được coi là tiến bộ nhất về vật chất thời kỳ cổ đại là gì?", "opts": ["“Nguyên tử”.", "“Apeirôn”.", "“Đạo”.", "“Nước”."], "ans": 0}, {"id": 35, "ch": 2, "q": "Đồng nhất vật chất với “khối lượng”, đó là quan niệm về vật chất của các nhà triết học ở thời kỳ nào?", "opts": ["Các nhà triết học duy vật thời kỳ cổ đại.", "Các nhà triết học duy vật biện chứng thời kỳ cổ đại.", "Các nhà triết học duy vật biện chứng.", "Các nhà triết học duy vật cận đại."], "ans": 3}, {"id": 36, "ch": 2, "q": "Trường phái triết học nào giải thích mọi hiện tượng của tự nhiên bằng sự tác động qua lại giữa “lực hút” và “lực đẩy”?", "opts": ["Chủ nghĩa duy vật tự phát thời kỳ cổ đại.", "Chủ nghĩa duy vật siêu hình thế kỷ XVII – XVIII.", "Chủ nghĩa duy vật biện chứng.", "Chủ nghĩa duy tâm."], "ans": 1}, {"id": 37, "ch": 2, "q": "Khi khoa học tự nhiên phát hiện ra tia X; hiện tượng phóng xạ; điện tử (là một thành phần cấu tạo nên nguyên tử). Theo V.I.Lênin điều đó chứng tỏ gì?", "opts": ["Vật chất không tồn tại thực sự.", "Vật chất bị tan biến.", "Giới hạn hiểu biết trước đây của chúng ta về vật chất mất đi.", "Vật chất có tồn tại thực sự nhưng không thể nhận thức được."], "ans": 2}, {"id": 38, "ch": 2, "q": "Những phát minh của vật lý học cận đại đã bác bỏ khuynh hướng triết học nào?", "opts": ["Duy vật chất phác.", "Duy vật siêu hình.", "Duy vật biện chứng.", "Duy vật chất phác và duy vật siêu hình."], "ans": 1}, {"id": 39, "ch": 2, "q": "Phát minh khoa học nào đã chứng minh không gian, thời gian, khối lượng luôn biến đổi cùng với sự vận động của vật chất?", "opts": ["Tia X của Rơnghen.", "Hiện tượng phóng xạ của Béccơren.", "Điện tử của Tômxơn.", "Thuyết Tương đối của Anhxtanh."], "ans": 3}, {"id": 40, "ch": 2, "q": "Ai là người đưa ra định nghĩa: \"Vật chất là phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác\"?", "opts": ["C.Mác.", "Ph.Ăngghen.", "V.I.Lênin.", "L.V.Phoiơbắc."], "ans": 2}, {"id": 41, "ch": 2, "q": "Thuộc tính cơ bản nhất để phân biệt vật chất và ý thức là gì?", "opts": ["Vận động.", "Tồn tại khách quan.", "Phản ánh.", "Có khối lượng."], "ans": 1}, {"id": 42, "ch": 2, "q": "Từ định nghĩa vật chất của V.I.Lênin chúng ta rút ra được ý nghĩa phương pháp luận gì?", "opts": ["Khắc phục những thiếu sót trong các quan điểm siêu hình, máy móc về vật chất, giải quyết triệt để vấn đề cơ bản của triết học.", "Định hướng cho sự phát triển của khoa học.", "Là cơ sở để xác định vật chất xã hội, để luận giải nguyên nhân cuối cùng của mọi biến đổi xã hội.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 43, "ch": 2, "q": "Theo quan điểm duy vật biện chứng, quan điểm nào sau đây đúng?", "opts": ["Vật chất là cái tồn tại.", "Vật chất là cái không tồn tại.", "Vật chất là cái tồn tại khách quan.", "Vật chất là cái tồn tại chủ quan."], "ans": 2}, {"id": 44, "ch": 2, "q": "Ý thức có tồn tại không? Tồn tại ở đâu?", "opts": ["Không tồn tại.", "Có tồn tại, tồn tại khách quan.", "Có tồn tại, tồn tại chủ quan.", "Có tồn tại, tồn tại trong linh hồn."], "ans": 2}, {"id": 45, "ch": 2, "q": "Chủ nghĩa duy tâm quan niệm như thế nào về nguồn gốc của ý thức?", "opts": ["Ý thức là nguyên thể đầu tiên, tồn tại vĩnh viễn, là nguyên nhân sinh thành, chi phối sự tồn tại, biến đổi của toàn bộ thế giới vật chất.", "Tuyệt đối hoá vai trò của lý tính, khẳng định thế giới \"ý niệm\", hay \"ý niệm tuyệt đối\" là bản thể, sinh ra toàn bộ thế giới hiện thực.", "Tuyệt đối hoá vai trò của cảm giác, coi cảm giác là tồn tại duy nhất, \"tiên thiên\", sản sinh ra thế giới vật chất.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 46, "ch": 2, "q": "Chủ nghĩa duy vật siêu hình quan niệm như thế nào về nguồn gốc của ý thức?", "opts": ["Phủ nhận tính chất siêu tự nhiên của ý thức, tinh thần.", "Xuất phát từ thế giới hiện thực để lý giải nguồn gốc của ý thức.", "Đồng nhất ý thức với vật chất, coi ý thức cũng chỉ là một dạng vật chất đặc biệt, do vật chất sản sinh ra.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 47, "ch": 2, "q": "Theo quan điểm của chủ nghĩa duy vật biện chứng ý thức có mấy nguồn gốc, đó là nguồn gốc nào?", "opts": ["Một, nguồn gốc tự nhiên.", "Một, nguồn gốc xã hội.", "Hai, nguồn gốc tự nhiên và thế giới khách quan.", "Hai, nguồn gốc tự nhiên và nguồn gốc xã hội."], "ans": 3}, {"id": 48, "ch": 2, "q": "Nguồn gốc tự nhiên của ý thức là gì?", "opts": ["Ý thức có nguồn gốc từ thần thánh.", "Ý thức là thuộc tính của mọi dạng vật chất.", "Ý thức là cái vốn có trong bộ não con người.", "Hoạt động của bộ não cùng mối quan hệ giữa con người với thế giới khách quan là nguồn gốc tự nhiên của ý thức."], "ans": 3}, {"id": 49, "ch": 2, "q": "Cơ quan vật chất của ý thức là yếu tố nào?", "opts": ["Bộ óc người.", "Thế giới khách quan.", "Thực tiễn.", "Thế giới vật chất."], "ans": 0}, {"id": 50, "ch": 2, "q": "Sự khác nhau cơ bản giữa hình thức phản ánh ý thức và các hình thức phản ánh khác là ở chỗ nào?", "opts": ["Tính ngẫu nhiên của phản ánh.", "Tính trung thực của phản ánh.", "Tính năng động, sáng tạo của phản ánh.", "Tính phụ thuộc tuyệt đối của phản ánh."], "ans": 2}, {"id": 51, "ch": 2, "q": "Hình thức phản ánh nào đặc trưng cho vật chất vô sinh?", "opts": ["Phản ánh lý – hóa.", "Phản ánh sinh học.", "Phản ánh tâm lý.", "Phản ánh năng động, sáng tạo."], "ans": 0}, {"id": 52, "ch": 2, "q": "Phản ánh nào mang tính thụ động, chưa có định hướng lựa chọn của vật chất tác động?", "opts": ["Phản ánh lý – hóa.", "Phản ánh sinh học.", "Phản ánh tâm lý.", "Phản ánh năng động, sáng tạo."], "ans": 0}, {"id": 53, "ch": 2, "q": "Hình thức phản ánh nào biểu hiện qua tính kích thích, tính cảm ứng, phản xạ?", "opts": ["Phản ánh lý – hóa.", "Phản ánh sinh học.", "Phản ánh tâm lý.", "Phản ánh năng động, sáng tạo."], "ans": 1}, {"id": 54, "ch": 2, "q": "Phản ánh tâm lý là phản ánh của dạng vật chất nào?", "opts": ["Vật chất vô sinh.", "Giới tự nhiên hữu sinh.", "Động vật có hệ thần kinh trung ương.", "Vật chất thì không thể có phản ánh tâm lý."], "ans": 2}, {"id": 55, "ch": 2, "q": "Phản ánh năng động, sáng tạo đặc trưng cho dạng vật chất nào?", "opts": ["Vật chất vô sinh.", "Giới tự nhiên hữu sinh.", "Động vật có hệ thần kinh trung ương.", "Bộ óc người."], "ans": 3}, {"id": 56, "ch": 2, "q": "Hình thức phản ánh nào chỉ có ở con người?", "opts": ["Phản ánh lý – hóa.", "Phản ánh sinh học.", "Phản ánh tâm lý.", "Phản ánh năng động, sáng tạo."], "ans": 3}, {"id": 57, "ch": 2, "q": "Nhân tố cơ bản, trực tiếp tạo thành nguồn gốc xã hội của ý thức là nhân tố nào?", "opts": ["Bộ óc con người.", "Sự tác động của thế giới khách quan vào bộ óc con người.", "Lao động và ngôn ngữ.", "Hoạt động nghiên cứu khoa học."], "ans": 2}, {"id": 58, "ch": 2, "q": "Trong kết cấu của ý thức thì yếu tố nào là quan trọng nhất?", "opts": ["Tri thức.", "Tình cảm.", "Ý chí.", "Tiềm thức, vô thức."], "ans": 0}, {"id": 59, "ch": 2, "q": "Trong kết cấu của ý thức, yếu tố nào thể hiện mặt năng động của ý thức?", "opts": ["Tri thức.", "Ý chí.", "Tình cảm.", "Tiềm thức."], "ans": 1}, {"id": 60, "ch": 2, "q": "Đề cập đến thái độ của con người đối với đối tượng phản ánh là đề cập đến yếu tố nào trong kết cấu của ý thức?", "opts": ["Tri thức.", "Ý chí.", "Tình cảm.", "Tiềm thức."], "ans": 2}, {"id": 61, "ch": 2, "q": "Tri thức kết hợp với tình cảm hình thành nên yếu tố nào?", "opts": ["Niềm tin.", "Tự ý thức.", "Tiềm thức.", "Vô thức."], "ans": 0}, {"id": 62, "ch": 2, "q": "Yếu tố nào trong kết cấu của ý thức thể hiện sức mạnh bản thân mỗi con người nhằm thực hiện mục đích của mình?", "opts": ["Tri thức.", "Ý chí.", "Tình cảm.", "Tiềm thức."], "ans": 1}, {"id": 63, "ch": 2, "q": "Chủ nghĩa duy vật biện chứng giải quyết mối quan hệ giữa vật chất và ý thức như thế nào?", "opts": ["Vật chất là thực thể tồn tại độc lập và quyết định ý thức.", "Vật chất không tồn tại độc lập mà phụ thuộc vào ý thức.", "Vật chất và ý thức là hai thực thể độc lập, song song cùng tồn tại.", "Ý thức phụ thuộc vào vật chất nhưng nó có tính độc lập tương đối."], "ans": 3}, {"id": 64, "ch": 2, "q": "Theo quan điểm duy vật biện chứng, ý thức tác động trở lại vật chất thông qua:", "opts": ["Sự suy nghĩ của con người.", "Hoạt động thực tiễn.", "Hoạt động lý luận.", "Cả 3 phán đoán kia đều đúng."], "ans": 1}, {"id": 65, "ch": 2, "q": "Nội dung nào sau đây thể hiện ý thức có tính độc lập tương đối và tác động trở lại vật chất?", "opts": ["Ý thức không lệ thuộc một cách máy móc vào vật chất.", "Ý thức có thể làm biến đổi những điều kiện, hoàn cảnh vật chất.", "Ý thức chỉ đạo hành động của con người, nó có thể quyết định làm cho hoạt động con người đúng hay sai, thành hay bại.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 66, "ch": 2, "q": "Từ mối quan hệ biện chứng giữa vật chất và ý thức trên lập trường duy vật biện chứng, chúng ta rút ra nguyên tắc triết học gì?", "opts": ["Quan điểm khách quan.", "Quan điểm toàn diện.", "Quan điểm lịch sử - cụ thể.", "Quan điểm thực tiễn."], "ans": 0}, {"id": 67, "ch": 2, "q": "Theo quan điểm khách quan, nhận thức và hoạt động thực tiễn của chúng ta phải như thế nào?", "opts": ["Phải xuất phát từ thực tế khách quan.", "Phát huy tính năng động chủ quan của con người.", "Phải xuất phát từ thực tế khách quan, tôn trọng khách quan; đồng thời phải phát huy tính năng động chủ quan của con người.", "Tùy vào mỗi tình huống cụ thể mà nhận thức và hành động."], "ans": 2}, {"id": 68, "ch": 2, "q": "Bệnh chủ quan, duy ý chí biểu hiện như thế nào trong việc định ra chiến lược và sách lược cách mạng?", "opts": ["Căn cứ vào kinh nghiệm lịch sử để định ra chiến lược và sách lược cách mạng.", "Căn cứ vào kinh nghiệm của các nước khác để định ra chiến lược và sách lược cách mạng.", "Chỉ căn cứ vào mong muốn chủ quan để định ra chiến lược và sách lược cách mạng.", "Căn cứ vào thực tiễn để định ra chiến lược và sách lược cách mạng."], "ans": 2}, {"id": 69, "ch": 2, "q": "Biện chứng là gì?", "opts": ["Là khái niệm dùng để chỉ sự tách biệt, cô lập, tĩnh tại, không vận động, không phát triển của các sự vật, hiện tượng, quá trình trong tự nhiên, xã hội và tư duy.", "Là khái niệm dùng để chỉ quá trình vận động tiến lên không ngừng của các sự vật, hiện tượng, quá trình trong tự nhiên, xã hội và tư duy.", "Là khái niệm dùng để chỉ mối liên hệ, tương tác, chuyển hóa và vận động phát triển theo quy luật của các sự vật, hiện tượng, quá trình trong tự nhiên, xã hội và tư duy.", "Là khái niệm dùng để chỉ mối liên hệ ràng buộc lẫn nhau của các sự vật, hiện tượng, quá trình trong tự nhiên, xã hội và tư duy."], "ans": 2}, {"id": 70, "ch": 2, "q": "Biện chứng khách quan là gì?", "opts": ["Là những quan niệm biện chứng tiên nghiệm, có trước kinh nghiệm.", "Là những quan niệm biện chứng được rút ra từ ý niệm tuyệt đối độc lập với ý thức con người.", "Là biện chứng của các tồn tại vật chất.", "Là biện chứng không thể nhận thức được nó."], "ans": 2}, {"id": 71, "ch": 2, "q": "Biện chứng chủ quan là gì?", "opts": ["Là biện chứng của thế giới vật chất.", "Là biện chứng của ý thức - tư duy biện chứng.", "Là biện chứng của thực tiễn xã hội.", "Là biện chứng của lý luận."], "ans": 1}, {"id": 72, "ch": 2, "q": "Theo quan điểm của chủ nghĩa duy vật biện chứng, giữa biện chứng khách quan và biện chứng chủ quan quan hệ với nhau như thế nào?", "opts": ["Biện chứng chủ quan quyết định biện chứng khách quan.", "Biện chứng chủ quan hoàn toàn độc lập với biện chứng khách quan.", "Biện chứng chủ quan phản ánh biện chứng khách quan.", "Biện chứng khách quan là sự thể hiện của biện chứng chủ quan."], "ans": 2}, {"id": 73, "ch": 2, "q": "Nội dung cơ bản của phép biện chứng duy vật gồm những gì?", "opts": ["Hai nguyên lý cơ bản.", "Các cặp phạm trù cơ bản thể hiện mối liên hệ phổ biến, tồn tại ở mọi sự vật, hiện tượng, quá trình của thế giới.", "Các quy luật cơ bản thể hiện sự vận động và phát triển của các sự vật, hiện tượng, quá trình.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 74, "ch": 2, "q": "Phép biện chứng duy vật bao gồm những nguyên lý cơ bản nào?", "opts": ["Nguyên lý về mối liên hệ và sự vận động.", "Nguyên lý về tính hệ thống và tính cấu trúc.", "Nguyên lý về mối liên hệ phổ biến và sự phát triển.", "Nguyên lý về sự vận động và sự phát triển."], "ans": 2}, {"id": 75, "ch": 2, "q": "Nguồn gốc của mối liên hệ phổ biến là từ đâu?", "opts": ["Do lực lượng siêu nhiên (Thượng đế, ý niệm) quy định.", "Do tính thống nhất vật chất của thế giới.", "Do tư duy của con người tạo ra rồi đưa vào tự nhiên và xã hội.", "Do tính ngẫu nhiên của các hiện tượng vật chất."], "ans": 1}, {"id": 76, "ch": 2, "q": "Quan điểm của trường phái triết học nào cho rằng cơ sở của mối liên hệ giữa các sự vật, hiện tượng, quá trình là ở tính thống nhất vật chất của thế giới?", "opts": ["Chủ nghĩa duy tâm khách quan.", "Chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy tâm chủ quan.", "Chủ nghĩa duy vật biện chứng."], "ans": 3}, {"id": 77, "ch": 2, "q": "Tính chất của mối liên hệ phổ biến là gì?", "opts": ["Tính khách quan, tính phổ biến, tính liên tục.", "Tính khách quan, tính lịch sử, tính đa dạng, phong phú.", "Tính phổ biến, tính đa dạng, tính ngẫu nhiên.", "Tính khách quan, tính phổ biến, tính đa dạng phong phú."], "ans": 3}, {"id": 78, "ch": 2, "q": "Cơ sở lý luận của quan điểm toàn diện là nguyên lý nào?", "opts": ["Nguyên lý về mối liên hệ phổ biến.", "Nguyên lý về sự phát triển.", "Nguyên lý về tính thống nhất vật chất của thế giới.", "Nguyên lý về sự tồn tại khách quan của thế giới vật chất."], "ans": 0}, {"id": 79, "ch": 2, "q": "Từ nguyên lý về mối liên hệ phổ biến của phép biện chứng duy vật chúng ta rút ra những nguyên tắc phương pháp luận nào cho hoạt động lý luận và thực tiễn?", "opts": ["Quan điểm phát triển, lịch sử - cụ thể.", "Quan điểm hệ thống - cấu trúc, lịch sử - cụ thể.", "Quan điểm toàn diện, phát triển.", "Quan điểm toàn diện, lịch sử - cụ thể."], "ans": 3}, {"id": 80, "ch": 2, "q": "Yêu cầu của quan điểm toàn diện là gì?", "opts": ["Cần phải xem xét một mối liên hệ cơ bản của sự vật.", "Cần phải xem xét tất cả các mối liên hệ của sự vật.", "Cần phải xem xét tất cả các mối liên hệ của sự vật, đồng thời phải xác định vị trí, vai trò của các mối liên hệ.", "Cần phải xem xét sự vật như một chỉnh thể thống nhất."], "ans": 2}, {"id": 81, "ch": 2, "q": "Chọn phán đoán đúng về mối quan hệ giữa vận động và phát triển?", "opts": ["Vận động và phát triển là hai khái niệm đồng nhất nhau.", "Phát triển bao hàm mọi sự vận động.", "Phát triển là quá trình vận động theo khuynh hướng đi lên từ thấp đến cao, từ đơn giản đến phức tạp, từ kém hoàn thiện đến hoàn thiện hơn.", "Vận động và phát triển là hai khái niệm không đồng nhất nhau nhưng chúng có quan hệ với nhau, phát triển bao hàm mọi sự vận động."], "ans": 2}, {"id": 82, "ch": 2, "q": "Quan điểm siêu hình xem xét sự phát triển của thế giới vật chất như thế nào?", "opts": ["Sự phát triển chỉ là sự tăng, giảm đơn thuần về lượng.", "Sự phát triển là một quá trình tiến lên từ thấp đến cao, từ đơn giản đến phức tạp, bao hàm cả sự thụt lùi, đứt đoạn.", "Sự phát triển là một quá trình đi lên, bao hàm cả sự lặp lại cái cũ trên cơ sở cái mới.", "Sự phát triển bao hàm sự thay đổi về lượng và sự nhảy vọt về chất."], "ans": 0}, {"id": 83, "ch": 2, "q": "Theo quan điểm của triết học Mác – Lênin, sự khác biệt căn bản giữa sự vận động và sự phát triển là gì?", "opts": ["Sự vận động và sự phát triển là hai quá trình độc lập, tách rời nhau.", "Sự phát triển là trường hợp đặc biệt của sự vận động, sự phát triển là sự vận động theo chiều hướng tiến lên.", "Sự vận động là nội dung, sự phát triển là hình thức.", "Sự phát triển là khuynh hướng chung của quá trình vận động của sự vật, nên nó bao hàm mọi sự vận động."], "ans": 1}, {"id": 84, "ch": 2, "q": "Theo quan điểm triết học Mác – Lênin, nguồn gốc của sự vận động, phát triển là do đâu?", "opts": ["Phát triển là sự sắp đặt của Thượng đế và thần thánh.", "Sự phát triển trong hiện thực là biểu hiện của sự phát triển của ý niệm tuyệt đối.", "Sự phát triển của thế giới vật chất là do con người quyết định.", "Mâu thuẫn tồn tại khách quan trong chính sự vật quy định sự vận động, phát triển của sự vật."], "ans": 3}, {"id": 85, "ch": 2, "q": "Sự phát triển của các sự vật, hiện tượng trong thế giới có những tính chất nào?", "opts": ["Tính khách quan, tính phổ biến, tính liên tục.", "Tính khách quan, tính lịch sử, tính đa dạng, phong phú.", "Tính phổ biến, tính đa dạng, tính ngẫu nhiên.", "Tính khách quan, tính phổ biến, tính đa dạng."], "ans": 3}, {"id": 86, "ch": 2, "q": "Thế nào là tính khách quan của sự phát triển?", "opts": ["Nguồn gốc của sự phát triển nằm trong chính bản thân sự vật, hiện tượng.", "Không phụ thuộc vào ý muốn chủ quan của con người.", "Đó là việc giải quyết mâu thuẫn tồn tại khách quan trong chính sự vật quy định sự vận động, phát triển của sự vật.", "Cả ba phán đoán kia đều đúng."], "ans": 3}, {"id": 87, "ch": 2, "q": "Điền vào chỗ trống để hoàn thành khái niệm nguyên nhân: “Phạm trù nguyên nhân dùng để chỉ.....giữa các mặt trong một sự vật, hiện tượng hoặc giữa các sự vật, hiện tượng với nhau để từ đó tạo ra.....”.", "opts": ["Sự tác động lẫn nhau – sự biến đổi nhất định.", "Sự liên hệ lẫn nhau – một sự vật mới.", "Sự tương tác – một sự vật mới.", "Sự chuyển hóa lẫn nhau – sự biến đổi nhất định."], "ans": 0}, {"id": 88, "ch": 2, "q": "Điền vào chỗ trống để hoàn thành khái niệm kết quả: “Phạm trù kết quả dùng để chỉ những..... xuất hiện do..... giữa các mặt, các yếu tố trong một sự vật, hiện tượng, hoặc giữa các sự vật hiện tượng”.", "opts": ["Biến đổi – sự tác động.", "Sự vật, hiện tượng mới – sự kết hợp.", "Mối liên hệ - sự chuyển hóa.", "Sự vật, hiện tượng mới – sự liên hệ."], "ans": 0}, {"id": 89, "ch": 2, "q": "\"Đói nghèo\" và \"Dốt nát\", hiện tượng nào là nguyên nhân, hiện tượng nào là kết quả?", "opts": ["Đói nghèo là nguyên nhân, dốt nát là kết quả.", "Dốt nát là nguyên nhân, đói nghèo là kết quả.", "Cả hai đều là nguyên nhân.", "Hiện tượng này vừa là nguyên nhân vừa là kết quả của hiện tượng kia."], "ans": 3}, {"id": 90, "ch": 2, "q": "Mối liên hệ nhân quả có những tính chất nào?", "opts": ["Tính khách quan.", "Tính phổ biến.", "Tính tất yếu.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 91, "ch": 2, "q": "Chọn cụm từ thích hợp điền vào chỗ trống: “Quy luật là những mối liên hệ ..... giữa các mặt, các yếu tố, các thuộc tính bên trong mỗi một sự vật, hay giữa các sự vật, hiện tượng với nhau”.", "opts": ["Chủ quan, ngẫu nhiên và lặp lại.", "Bản chất nhưng không phổ biến, không lặp lại.", "Khách quan, bản chất, tất nhiên, phổ biến và lặp lại.", "Khách quan, bản chất, tất nhiên, phổ biến."], "ans": 2}, {"id": 92, "ch": 2, "q": "Nếu căn cứ vào mức độ của tính phổ biến để phân loại quy luật thì có những loại quy luật nào?", "opts": ["Những quy luật riêng.", "Những quy luật chung.", "Những quy luật phổ biến.", "Cả ba phán đoán kia đều đúng."], "ans": 3}, {"id": 93, "ch": 2, "q": "Nếu căn cứ vào lĩnh vực tác động thì quy luật được phân loại thành các nhóm quy luật nào?", "opts": ["Nhóm quy luật tự nhiên.", "Nhóm quy luật xã hội.", "Nhóm quy luật của tư duy.", "Cả ba phán đoán kia đều đúng."], "ans": 3}, {"id": 94, "ch": 2, "q": "Phép biện chứng duy vật nghiên cứu những quy luật nào?", "opts": ["Những quy luật riêng trong từng lĩnh vực cụ thể.", "Những quy luật chung tác động trong một số lĩnh vực nhất định.", "Những quy luật chung nhất, phổ biến tác động toàn bộ các lĩnh vực tự nhiên, xã hội và tư duy.", "Cả 3 phán đoán kia đều đúng."], "ans": 2}, {"id": 95, "ch": 2, "q": "Sự phát triển chính là quá trình được thực hiện bởi:", "opts": ["Sự tích lũy dần về lượng dẫn đến sự thay đổi về chất của sự vật.", "Sự vận động của mâu thuẫn trong bản thân sự vật.", "Sự phủ định biện chứng đối với sự vật cũ.", "Cả 3 phán đoán kia đều đúng."], "ans": 3}, {"id": 96, "ch": 2, "q": "Quy luật nào đóng vai trò hạt nhân của phép biện chứng duy vật?", "opts": ["Quy luật chuyển hóa từ những sự thay đổi về lượng thành những sự thay đổi về chất và ngược lại.", "Quy luật thống nhất và đấu tranh giữa các mặt đối lập.", "Quy luật phủ định của phủ định.", "Các quy luật đều có vai trò ngang nhau trong phép biện chứng duy vật."], "ans": 1}, {"id": 97, "ch": 2, "q": "Vị trí của quy luật lượng – chất trong phép biện chứng duy vật là gì?", "opts": ["Chỉ ra cách thức chung của các quá trình vận động và phát triển.", "Chỉ ra nguồn gốc cơ bản, phổ biến của mọi quá trình vận động và phát triển.", "Chỉ ra khuynh hướng vận động, phát triển của sự vật.", "Chỉ ra động lực cơ bản của quá trình vận động và phát triển."], "ans": 0}, {"id": 98, "ch": 2, "q": "Phạm trù triết học nào dùng để chỉ tính quy định khách quan vốn có của sự vật, hiện tượng, là sự thống nhất hữu cơ các thuộc tính cấu thành nó, phân biệt nó với cái khác?", "opts": ["Chất.", "Lượng.", "Độ.", "Điểm nút."], "ans": 0}, {"id": 99, "ch": 2, "q": "Chất của sự vật được xác định bởi?", "opts": ["Thuộc tính cơ bản gắn liền với sự vật.", "Các yếu tố cấu thành sự vật.", "Phương thức liên kết.", "Cả ba phán đoán kia đều đúng."], "ans": 3}, {"id": 100, "ch": 2, "q": "Lượng của sự vật là gì?", "opts": ["Là số lượng các sự vật.", "Là phạm trù của số học.", "Là phạm trù của khoa học cụ thể để đo lường sự vật.", "Là phạm trù của triết học, chỉ tính quy định khách quan vốn có của sự vật về mặt số lượng, quy mô..."], "ans": 3}, {"id": 101, "ch": 2, "q": "Phạm trù dùng để chỉ tính quy định, mối liên hệ thống nhất giữa chất và lượng, là khoảng giới hạn trong đó sự thay đổi về lượng chưa làm thay đổi căn bản chất của sự vật, hiện tượng?", "opts": ["Độ.", "Điểm nút.", "Bước nhảy.", "Lượng."], "ans": 0}, {"id": 102, "ch": 2, "q": "Cách mạng tháng 8/1945 của Việt Nam là bước nhảy gì?", "opts": ["Lớn, dần dần.", "Nhỏ, cục bộ.", "Lớn, toàn bộ, đột biến.", "Lớn, cục bộ."], "ans": 2}, {"id": 103, "ch": 2, "q": "Việc không dám thực hiện những bước nhảy cần thiết khi tích luỹ về lượng đã đạt đến giới hạn Độ là biểu hiện của xu hướng nào?", "opts": ["Hữu khuynh.", "Vừa tả khuynh vừa hữu khuynh.", "Tả khuynh.", "Quan điểm trung dung."], "ans": 0}, {"id": 104, "ch": 2, "q": "Việc không tôn trọng quá trình tích luỹ về lượng ở mức độ cần thiết cho sự biến đổi về chất là biểu hiện của xu hướng nào?", "opts": ["Tả khuynh.", "Hữu khuynh.", "Vừa tả khuynh vừa hữu khuynh.", "Quan điểm trung dung."], "ans": 0}, {"id": 105, "ch": 2, "q": "Trong đời sống xã hội, quy luật lượng – chất được thực hiện với điều kiện gì?", "opts": ["Vì là quy luật nên sự tác động là tất nhiên, không cần đến hoạt động có ý thức của con người.", "Cần hoạt động có ý thức của con người.", "Không cần bất cứ điều kiện nào.", "Cần có sự tham gia của con người chỉ trong một số trường hợp nhất định."], "ans": 1}, {"id": 106, "ch": 2, "q": "Quy luật thống nhất và đấu tranh của các mặt đối lập nói lên đặc tính nào của sự vận động và phát triển?", "opts": ["Khuynh hướng của sự vận động và phát triển.", "Cách thức của sự vận động và phát triển.", "Nguồn gốc và động lực của sự vận động và phát triển.", "Mâu thuẫn của sự vật."], "ans": 2}, {"id": 107, "ch": 2, "q": "Mặt đối lập có nguồn gốc từ đâu?", "opts": ["Do ý thức, cảm giác của con người sinh ra.", "Do sự sáng tạo của Thượng đế.", "Là cái vốn có của thế giới vật chất.", "Do sự ngẫu hợp những đặc điểm khác biệt nhau của thế giới vật chất."], "ans": 2}, {"id": 108, "ch": 2, "q": "Mâu thuẫn nổi lên hàng đầu ở một giai đoạn phát triển của sự vật và chi phối các mâu thuẫn khác trong giai đoạn đó gọi là mâu thuẫn gì?", "opts": ["Mâu thuẫn đối kháng.", "Mâu thuẫn thứ yếu.", "Mâu thuẫn chủ yếu.", "Mâu thuẫn cơ bản."], "ans": 2}, {"id": 109, "ch": 2, "q": "Mâu thuẫn đối kháng tồn tại ở đâu?", "opts": ["Trong tư duy.", "Trong tự nhiên.", "Trong xã hội có đấu tranh giai cấp.", "Trong mọi hình thái kinh tế - xã hội."], "ans": 2}, {"id": 110, "ch": 2, "q": "Vai trò của quy luật phủ định của phủ định trong phép biện chứng duy vật?", "opts": ["Chỉ ra phương thức chung của các quá trình vận động và phát triển.", "Chỉ ra nguồn gốc, động lực cơ bản, phổ biến của mọi quá trình vận động và phát triển.", "Chỉ ra khuynh hướng vận động và phát triển của sự vật.", "Chỉ ra cách thức của quá trình vận động và phát triển."], "ans": 2}, {"id": 111, "ch": 2, "q": "Phạm trù nào thể hiện sự thay thế sự vật, hiện tượng này bằng sự vật, hiện tượng khác, thay thế hình thái tồn tại này bằng hình thái tồn tại khác của cùng một sự vật?", "opts": ["Vận động.", "Phủ định.", "Phủ định biện chứng.", "Phủ định của phủ định."], "ans": 1}, {"id": 112, "ch": 2, "q": "Phạm trù nào thể hiện sự phủ định tạo điều kiện, tiền đề cho quá trình phát triển của sự vật?", "opts": ["Phủ định của phủ định.", "Phủ định siêu hình.", "Phủ định biện chứng.", "Biến đổi."], "ans": 2}, {"id": 113, "ch": 2, "q": "Con đường phát triển của sự vật mà quy luật phủ định của phủ định vạch ra là con đường nào?", "opts": ["Đường thẳng đi lên.", "Đường tròn khép kín.", "Con đường “xoáy ốc”.", "Con đường zíc – zắc."], "ans": 2}, {"id": 114, "ch": 2, "q": "Quan điểm ủng hộ cái mới tiến bộ, chống lại cái cũ, cái lỗi thời kìm hãm sự phát triển là quan điểm được rút ra trực tiếp từ quy luật nào của phép biện chứng?", "opts": ["Quy luật thống nhất và đấu tranh của các mặt đối lập.", "Quy luật từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại.", "Quy luật phủ định của phủ định.", "Cả ba phán đoán kia đều đúng."], "ans": 2}, {"id": 115, "ch": 2, "q": "Con người có khả năng nhận thức được thế giới hay không?", "opts": ["Có khả năng nhận thức nhưng nhận thức là một quá trình.", "Không có khả năng nhận thức.", "Có nhận thức được nhưng do Thượng đế mách bảo.", "Chỉ nhận thức được các hiện tượng không nhận thức được bản chất của sự vật."], "ans": 0}, {"id": 116, "ch": 2, "q": "Chọn cụm từ thích hợp điền vào chỗ trống: Nhận thức là ...... tích cực, sáng tạo thế giới khách quan vào bộ óc con người trên cơ sở thực tiễn, nhằm sáng tạo ra những tri thức về thế giới khách quan đó.", "opts": ["Sự phản ánh.", "Sự tác động.", "Quá trình phản ánh.", "Sự vận động."], "ans": 2}, {"id": 117, "ch": 2, "q": "Thực tiễn là gì?", "opts": ["Là hoạt động sản xuất vật chất của con người.", "Là hoạt động vật chất và tinh thần của con người.", "Là hoạt động vật chất có mục đích mang tính lịch sử - xã hội của con người nhằm cải tạo tự nhiên và xã hội.", "Là hoạt động của con người nhằm cải tạo xã hội."], "ans": 2}, {"id": 118, "ch": 2, "q": "Đấu tranh giai cấp, đấu tranh giải phóng dân tộc, đấu tranh cho hòa bình, dân chủ, tiến bộ xã hội là nội dung của hoạt động nào?", "opts": ["Hoạt động sản xuất vật chất.", "Hoạt động chính trị - xã hội.", "Hoạt động thực nghiệm khoa học.", "Hoạt động nhận thức."], "ans": 1}, {"id": 119, "ch": 2, "q": "Trong các hình thức của hoạt động thực tiễn, hoạt động nào giữ vai trò quyết định?", "opts": ["Hoạt động sản xuất vật chất.", "Hoạt động chính trị - xã hội.", "Thực nghiệm khoa học.", "Chúng có vai trò như nhau."], "ans": 0}, {"id": 120, "ch": 2, "q": "Hoạt động tất yếu, đầu tiên của con người và xã hội loài người là hoạt động nào?", "opts": ["Hoạt động sinh hoạt tín ngưỡng – tôn giáo.", "Hoạt động sản xuất vật chất.", "Hoạt động thực nghiệm khoa học.", "Hoạt động chính trị - xã hội."], "ans": 1}, {"id": 121, "ch": 2, "q": "Ba hình thức cơ bản của thực tiễn là gì?", "opts": ["Hoạt động sản xuất vật chất, hoạt động chính trị - xã hội, thực nghiệm khoa học.", "Hoạt động sản xuất vật chất, hoạt động chính trị xã hội và sáng tạo nghệ thuật.", "Hoạt động sản xuất vật chất, hoạt động sáng tạo nghệ thuật và hoạt động tín ngưỡng – tôn giáo.", "Hoạt động quản lý xã hội, hoạt động tín ngưỡng – tôn giáo và thực nghiệm khoa học."], "ans": 0}, {"id": 122, "ch": 2, "q": "Trường phái triết học nào cho thực tiễn là cơ sở chủ yếu và trực tiếp nhất của nhận thức?", "opts": ["Chủ nghĩa duy tâm khách quan.", "Chủ nghĩa duy vật siêu hình.", "Chủ nghĩa duy vật biện chứng.", "Chủ nghĩa duy tâm chủ quan."], "ans": 2}, {"id": 123, "ch": 2, "q": "Hình thức nào trong giai đoạn nhận thức cảm tính cho ta hình ảnh tương đối trọn vẹn về sự vật, hiện tượng?", "opts": ["Cảm giác.", "Tri giác.", "Biểu tượng.", "Khái niệm."], "ans": 1}, {"id": 124, "ch": 2, "q": "Hình thức nào trong giai đoạn nhận thức cảm tính giúp con người tái hiện sự vật trong trí nhớ khi sự vật không còn trực tiếp tác động vào giác quan của con người?", "opts": ["Cảm giác.", "Tri giác.", "Biểu tượng.", "Phán đoán."], "ans": 2}, {"id": 125, "ch": 2, "q": "Giai đoạn nhận thức nào gắn liền trực tiếp với thực tiễn?", "opts": ["Nhận thức cảm tính.", "Nhận thức lý tính.", "Cả nhận thức cảm tính và nhận thức lý tính đều gắn liền với thực tiễn.", "Nhận thức và thực tiễn là hai quá trình riêng biệt nên không có giai đoạn nào của nhận thức gắn liền với thực tiễn."], "ans": 0}, {"id": 126, "ch": 2, "q": "Giai đoạn nhận thức nào phản ánh trừu tượng, khái quát hóa những đặc điểm chung, bản chất của sự vật, hiện tượng?", "opts": ["Nhận thức lý tính.", "Nhận thức lý luận.", "Nhận thức khoa học.", "Nhận thức cảm tính."], "ans": 0}, {"id": 127, "ch": 2, "q": "Nhận thức lý tính là nhận thức được thực hiện thông qua các hình thức cơ bản nào?", "opts": ["Khái niệm, phán đoán, suy lý.", "Khái niệm, phán đoán, tri giác.", "Biểu tượng, khái niệm, suy lý.", "Phán đoán, tri giác, suy lý."], "ans": 0}, {"id": 128, "ch": 3, "q": "Hãy chọn quan điểm đúng về Chủ nghĩa duy vật lịch sử?", "opts": ["Là học thuyết nghiên cứu về lịch sử loài người.", "Là học thuyết nghiên cứu về các dạng vật chất trong lịch sử.", "Là học thuyết nghiên cứu những quy luật, những động lực phát triển xã hội.", "Là học thuyết nghiên cứu về các trường phái của chủ nghĩa duy vật trong lịch sử."], "ans": 2}, {"id": 129, "ch": 3, "q": "Trong sản xuất xã hội loại hình sản xuất nào là cơ bản nhất?", "opts": ["Sản xuất vật chất.", "Sản xuất tinh thần.", "Sản xuất ra bản thân con người.", "Các loại hình sản xuất có vai trò ngang nhau."], "ans": 0}, {"id": 130, "ch": 3, "q": "Để nhận thức và cải tạo xã hội cần phải xuất phát từ đâu?", "opts": ["Văn hoá.", "Đời sống tinh thần của xã hội.", "Nền sản xuất vật chất của xã hội.", "Giáo dục."], "ans": 2}, {"id": 131, "ch": 3, "q": "Phạm trù nào biểu thị cách thức mà con người sử dụng để tiến hành quá trình sản xuất của xã hội ở những giai đoạn lịch sử nhất định?", "opts": ["Lực lượng sản xuất.", "Quan hệ sản xuất.", "Phương thức sản xuất.", "Lao động."], "ans": 2}, {"id": 132, "ch": 3, "q": "Phương thức sản xuất bao gồm những yếu tố nào?", "opts": ["Lực lượng sản xuất và cơ sở hạ tầng.", "Lực lượng sản xuất và kiến trúc thượng tầng.", "Lực lượng sản xuất và quan hệ sản xuất.", "Quan hệ sản xuất và kiến trúc thượng tầng."], "ans": 2}, {"id": 133, "ch": 3, "q": "Phương diện nào trong phương thức sản xuất thể hiện mối quan hệ giữa con người với tự nhiên trong quá trình sản xuất vật chất?", "opts": ["Lực lượng sản xuất.", "Quan hệ sản xuất.", "Đối tượng lao động.", "Tư liệu lao động."], "ans": 0}, {"id": 134, "ch": 3, "q": "Phương diện nào trong phương thức sản xuất thể hiện mối quan hệ giữa người với người trong quá trình sản xuất vật chất?", "opts": ["Lực lượng sản xuất.", "Quan hệ sản xuất.", "Đối tượng lao động.", "Tư liệu lao động."], "ans": 1}, {"id": 135, "ch": 3, "q": "Lực lượng sản xuất bao gồm những nhân tố nào?", "opts": ["Tư liệu sản xuất và người lao động.", "Công cụ lao động và người lao động.", "Đối tượng lao động và người lao động.", "Đối tượng lao động và công cụ lao động."], "ans": 0}, {"id": 136, "ch": 3, "q": "Yếu tố nào được coi là nguồn lực cơ bản, vô tận và đặc biệt của sản xuất vật chất?", "opts": ["Người lao động.", "Tư liệu sản xuất.", "Công cụ lao động.", "Phương tiện lao động."], "ans": 0}, {"id": 137, "ch": 3, "q": "Tư liệu sản xuất bao gồm những yếu tố nào?", "opts": ["Con người và công cụ lao động.", "Con người, công cụ lao động và đối tượng lao động.", "Đối tượng lao động và tư liệu lao động.", "Công cụ lao động và tư liệu lao động."], "ans": 2}, {"id": 138, "ch": 3, "q": "Trong tư liệu sản xuất, yếu tố nào giữ vai trò quyết định đến năng suất lao động?", "opts": ["Người lao động.", "Tư liệu lao động.", "Công cụ lao động.", "Phương tiện lao động."], "ans": 2}, {"id": 139, "ch": 3, "q": "Trong lực lượng sản xuất, yếu tố nào là yếu tố “động nhất, cách mạng nhất”?", "opts": ["Người lao động.", "Công cụ lao động.", "Phương tiện lao động.", "Tư liệu lao động."], "ans": 1}, {"id": 140, "ch": 3, "q": "Trong lực lượng sản xuất, yếu tố nào là thước đo trình độ tác động, cải biến tự nhiên của con người?", "opts": ["Người lao động.", "Công cụ lao động.", "Phương tiện lao động.", "Tư liệu lao động."], "ans": 1}, {"id": 141, "ch": 3, "q": "Trong lực lượng sản xuất, yếu tố nào giữ vai trò quyết định?", "opts": ["Người lao động.", "Công cụ lao động.", "Phương tiện lao động.", "Tư liệu lao động."], "ans": 0}, {"id": 142, "ch": 3, "q": "Ngày nay, nhân tố nào đã trở thành “lực lượng sản xuất trực tiếp”?", "opts": ["Khoa học.", "Người công nhân.", "Công cụ lao động.", "Tư liệu sản xuất."], "ans": 0}, {"id": 143, "ch": 3, "q": "Quan hệ sản xuất không bao gồm quan hệ nào dưới đây?", "opts": ["Quan hệ sở hữu đối với tư liệu sản xuất.", "Quan hệ trong tổ chức – quản lý quá trình sản xuất.", "Quan hệ trong phân phối kết quả của quá trình sản xuất.", "Quan hệ tình cảm giữa nhà tư bản và công nhân."], "ans": 3}, {"id": 144, "ch": 3, "q": "Trong quan hệ sản xuất, quan hệ nào giữ vai trò quyết định các phương diện khác?", "opts": ["Quan hệ sở hữu đối với tư liệu sản xuất.", "Quan hệ trong tổ chức – quản lý quá trình sản xuất.", "Quan hệ trong phân phối kết quả của quá trình sản xuất.", "Cả ba đều có vai trò ngang nhau."], "ans": 0}, {"id": 145, "ch": 3, "q": "Trong quan hệ sản xuất, quan hệ nào quy định địa vị kinh tế - xã hội của các tập đoàn người trong sản xuất?", "opts": ["Quan hệ sở hữu đối với tư liệu sản xuất.", "Quan hệ trong tổ chức – quản lý quá trình sản xuất.", "Quan hệ trong phân phối kết quả của quá trình sản xuất.", "Không quan hệ nào."], "ans": 0}, {"id": 146, "ch": 3, "q": "Trong quan hệ sản xuất, quan hệ nào quyết định trực tiếp đến quy mô, tốc độ, hiệu quả của nền sản xuất; có khả năng đẩy nhanh hoặc kìm hãm sự phát triển của nền sản xuất xã hội?", "opts": ["Quan hệ sở hữu đối với tư liệu sản xuất.", "Quan hệ trong tổ chức – quản lý quá trình sản xuất.", "Quan hệ trong phân phối kết quả của quá trình sản xuất.", "Không quan hệ nào."], "ans": 1}, {"id": 147, "ch": 3, "q": "Quy luật nào là quy luật cơ bản nhất của sự vận động và phát triển xã hội?", "opts": ["Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.", "Quy luật tồn tại xã hội quyết định ý thức xã hội.", "Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng.", "Sự phát triển của các hình thái kinh tế - xã hội là một quá trình lịch sử - tự nhiên, do đó không bị chi phối bởi quy luật nào."], "ans": 0}, {"id": 148, "ch": 3, "q": "Quan hệ biện chứng giữa lực lượng sản xuất và quan hệ sản xuất thể hiện như thế nào?", "opts": ["Quan hệ sản xuất quyết định lực lượng sản xuất, lực lượng sản xuất tác động trở lại quan hệ sản xuất.", "Không cái nào quyết định cái nào.", "Lực lượng sản xuất quyết định quan hệ sản xuất; quan hệ sản xuất tác động trở lại lực lượng sản xuất.", "Lực lượng sản xuất quyết định quan hệ sản xuất."], "ans": 2}, {"id": 149, "ch": 3, "q": "Sự vận động và phát triển của phương thức sản xuất bắt đầu từ sự biến đổi của yếu tố nào?", "opts": ["Lực lượng sản xuất.", "Quan hệ sản xuất.", "Cả lực lượng sản xuất và quan hệ sản xuất.", "Không có yếu tố nào."], "ans": 0}, {"id": 150, "ch": 3, "q": "Cơ sở hạ tầng là gì?", "opts": ["Đó là đường sá, cầu tàu, bến cảng... phục vụ cho nhiệm vụ phát triển kinh tế của một quốc gia.", "Đó là toàn bộ những quan hệ sản xuất hợp thành cơ cấu kinh tế của xã hội.", "Đó là toàn bộ cơ sở vật chất – kỹ thuật của xã hội.", "Đó là toàn bộ đời sống vật chất của xã hội."], "ans": 1}, {"id": 151, "ch": 3, "q": "Bộ phận có quyền lực mạnh nhất trong kiến trúc thượng tầng của xã hội có đối kháng giai cấp là bộ phận nào?", "opts": ["Nhà nước.", "Tôn giáo.", "Đạo đức.", "Triết học."], "ans": 0}, {"id": 152, "ch": 3, "q": "Theo V.I.Lênin, quan hệ nào là quan hệ cơ bản và chủ yếu quyết định trực tiếp đến địa vị kinh tế - xã hội của các giai cấp?", "opts": ["Quan hệ kinh tế - vật chất.", "Quan hệ tổ chức, quản lý.", "Quan hệ phân phối.", "Quan hệ sở hữu đối với tư liệu sản xuất."], "ans": 3}, {"id": 153, "ch": 3, "q": "Giai cấp là một phạm trù kinh tế - xã hội, giai cấp có tính chất gì?", "opts": ["Tính di truyền.", "Tính vĩnh viễn.", "Tính chu kỳ.", "Tính lịch sử."], "ans": 3}, {"id": 154, "ch": 3, "q": "Theo quan điểm của triết học Mác – Lênin, nguyên nhân sâu xa của sự xuất hiện giai cấp là gì?", "opts": ["Sự phát triển của lực lượng sản xuất làm cho năng suất lao động tăng lên, xuất hiện \"của dư\".", "Sự xuất hiện chế độ tư hữu về tư liệu sản xuất.", "Các cuộc chiến tranh, những thủ đoạn cướp bóc, những hành vi bạo lực trong xã hội.", "Cả ba phương án kia đều đúng."], "ans": 0}, {"id": 155, "ch": 3, "q": "Theo quan điểm của triết học Mác – Lênin, nguyên nhân trực tiếp của sự xuất hiện giai cấp là gì?", "opts": ["Sự phát triển của lực lượng sản xuất làm cho năng suất lao động tăng lên, xuất hiện \"của dư\".", "Sự xuất hiện chế độ tư hữu về tư liệu sản xuất.", "Các cuộc chiến tranh, những thủ đoạn cướp bóc, những hành vi bạo lực trong xã hội.", "Cả ba phương án kia đều đúng."], "ans": 1}, {"id": 156, "ch": 3, "q": "Giai cấp xuất hiện bắt đầu từ hình thái kinh tế - xã hội nào?", "opts": ["Cộng sản nguyên thuỷ.", "Chiếm hữu nô lệ.", "Phong kiến.", "Tư bản chủ nghĩa."], "ans": 1}, {"id": 157, "ch": 3, "q": "Theo quan điểm của triết học Mác – Lênin, kết cấu xã hội - giai cấp do yếu tố nào quy định?", "opts": ["Trình độ phát triển của phương thức sản xuất.", "Trình độ văn minh của xã hội.", "Nhà nước.", "Thể chế chính trị."], "ans": 0}, {"id": 158, "ch": 3, "q": "Căn cứ vào đâu để phân chia giai cấp thành giai cấp cơ bản và giai cấp không cơ bản?", "opts": ["Vào hệ tư tưởng.", "Vào cương lĩnh, đường lối chính trị của giai cấp đó.", "Vào số lượng.", "Vào phương thức sản xuất mà giai cấp đó đại diện."], "ans": 3}, {"id": 159, "ch": 3, "q": "Giai cấp cơ bản là giai cấp:", "opts": ["Có hệ tư tưởng tiến bộ.", "Có cương lĩnh, đường lối chính trị đúng đắn, khoa học.", "Có số lượng rất đông trong xã hội.", "Gắn với phương thức sản xuất thống trị."], "ans": 3}, {"id": 160, "ch": 3, "q": "Trong xã hội có giai cấp, đấu tranh giai cấp chủ yếu và trước hết là cuộc đấu tranh giữa các lực lượng nào?", "opts": ["Hai giai cấp cơ bản đại diện cho phương thức sản xuất thống trị.", "Hai giai cấp không cơ bản đại diện cho phương thức sản xuất tàn dư.", "Hai giai cấp không cơ bản đại diện cho phương thức sản xuất mầm mống.", "Hai giai cấp có tư tưởng khác nhau trong xã hội."], "ans": 0}, {"id": 161, "ch": 3, "q": "Mục đích cao nhất mà một cuộc đấu tranh giai cấp cần đạt được là gì?", "opts": ["Giải phóng lực lượng sản xuất khỏi sự kìm hãm của những quan hệ sản xuất đã lỗi thời, tạo điều kiện để đẩy nhanh sự phát triển của lực lượng sản xuất và phát triển xã hội.", "Đánh đổ giai cấp thống trị áp bức, bóc lột.", "Điều hòa mâu thuẫn giữa các giai cấp.", "Cả ba phương án kia đều đúng."], "ans": 0}, {"id": 162, "ch": 3, "q": "Trong đấu tranh giai cấp, cơ sở quan trọng nhất của liên minh giai cấp là gì?", "opts": ["Sự thống nhất về tư tưởng.", "Sự thống nhất về lợi ích cơ bản.", "Sự thống nhất về ý thức chính trị.", "Sự thống nhất về trình độ."], "ans": 1}, {"id": 163, "ch": 3, "q": "Theo quan điểm của triết học Mác – Lênin, vai trò của đấu tranh giai cấp là gì?", "opts": ["Đấu tranh giai cấp là động lực trực tiếp quyết định sự phát triển của xã hội.", "Đấu tranh giai cấp là một trong những động lực cho sự phát triển xã hội.", "Đấu tranh giai cấp kìm hãm sự phát triển của xã hội.", "Đấu tranh giai cấp là động lực trực tiếp, quan trọng của lịch sử trong điều kiện có giai cấp đối kháng."], "ans": 3}, {"id": 164, "ch": 3, "q": "Mâu thuẫn giữa các giai cấp cơ bản có lợi ích đối lập nhau trong một phương thức sản xuất là biểu hiện về mặt xã hội của mâu thuẫn nào?", "opts": ["Mâu thuẫn giữa cơ sở hạ tầng và kiến trúc thượng tầng.", "Mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất.", "Mâu thuẫn giữa tồn tại xã hội và ý thức xã hội.", "Cả ba phương án kia đều đúng."], "ans": 1}, {"id": 165, "ch": 3, "q": "Theo quan điểm C.Mác – Ph.Ăngghen, khi chưa có chính quyền, cuộc đấu tranh giai cấp của giai cấp vô sản diễn ra với các hình thức nào? Chọn phương án sai.", "opts": ["Đấu tranh kinh tế.", "Đấu tranh chính trị.", "Đấu tranh tư tưởng.", "Đấu tranh quân sự."], "ans": 3}, {"id": 166, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, khi chưa có chính quyền, hình thức đấu tranh nào là cao nhất trong đấu tranh giai cấp của giai cấp vô sản?", "opts": ["Đấu tranh kinh tế.", "Đấu tranh chính trị.", "Đấu tranh tư tưởng.", "Cả ba phương án kia đều đúng."], "ans": 1}, {"id": 167, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, khi giai cấp vô sản chưa có chính quyền, việc tuyên truyền cổ động; đấu tranh trên lĩnh vực báo chí; đấu tranh trên lĩnh vực văn hoá nghệ thuật, ... là những biểu hiện của hình thức đấu tranh nào?", "opts": ["Đấu tranh kinh tế.", "Đấu tranh chính trị.", "Đấu tranh tư tưởng.", "Cả ba phương án kia đều đúng."], "ans": 2}, {"id": 168, "ch": 3, "q": "Trong lịch sử đã từng tồn tại các kiểu nhà nước nào?", "opts": ["Nhà nước chủ nô quý tộc, nhà nước phong kiến.", "Nhà nước tư sản.", "Nhà nước vô sản.", "Cả ba phương án kia đều đúng."], "ans": 3}, {"id": 169, "ch": 3, "q": "Chế độ cộng hòa, chế độ cộng hòa đại nghị, chế độ cộng hòa tổng thống, chế độ cộng hòa thủ tướng, chế độ quân chủ lập hiến, nhà nước liên bang... thuộc kiểu nhà nước nào?", "opts": ["Nhà nước chủ nô quý tộc.", "Nhà nước phong kiến.", "Nhà nước tư sản.", "Nhà nước vô sản."], "ans": 2}, {"id": 170, "ch": 3, "q": "Trong kiểu nhà nước chủ nô quý tộc, nhà nước là công cụ thống trị của giai cấp nào?", "opts": ["Giai cấp chủ nô.", "Giai cấp địa chủ, quý tộc.", "Giai cấp tư sản.", "Giai cấp vô sản."], "ans": 0}, {"id": 171, "ch": 3, "q": "Trong kiểu nhà nước phong kiến, nhà nước là công cụ thống trị của giai cấp nào?", "opts": ["Giai cấp chủ nô.", "Giai cấp địa chủ, quý tộc.", "Giai cấp tư sản.", "Giai cấp vô sản."], "ans": 1}, {"id": 172, "ch": 3, "q": "Trong kiểu nhà nước tư sản, nhà nước là công cụ thống trị của giai cấp nào?", "opts": ["Giai cấp chủ nô.", "Giai cấp địa chủ, quý tộc.", "Giai cấp tư sản.", "Giai cấp vô sản."], "ans": 2}, {"id": 173, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, nguồn gốc sâu xa của cách mạng xã hội là gì?", "opts": ["Do mâu thuẫn về quan điểm chính trị.", "Do mâu thuẫn gay gắt giữa lực lượng sản xuất với quan hệ sản xuất.", "Do mâu thuẫn giữa các tổ chức kinh tế.", "Do mâu thuẫn trong việc phân phối sản phẩm lao động."], "ans": 1}, {"id": 174, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, đối tượng của cách mạng xã hội được hiểu như thế nào?", "opts": ["Đó là những giai cấp và những lực lượng đối lập cần phải đánh đổ của cách mạng.", "Đó là những giai cấp, tầng lớp có địa vị kinh tế cao trong xã hội.", "Đó là những giai cấp, tầng lớp có địa vị chính trị cao trong xã hội.", "Đó là những giai cấp, tầng lớp có hệ tư tưởng tiên tiến trong xã hội."], "ans": 0}, {"id": 175, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, giai cấp lãnh đạo cách mạng xã hội là giai cấp nào?", "opts": ["Giai cấp và những lực lượng cần phải đánh đổ của cách mạng.", "Giai cấp, tầng lớp có địa vị kinh tế cao trong xã hội.", "Giai cấp, tầng lớp có địa vị chính trị cao trong xã hội.", "Giai cấp, tầng lớp có hệ tư tưởng tiến bộ, đại diện cho phương thức sản xuất tiến bộ, cho xu hướng phát triển của xã hội."], "ans": 3}, {"id": 176, "ch": 3, "q": "Tồn tại xã hội là gì?", "opts": ["Là sinh hoạt vật chất và những điều kiện sinh hoạt vật chất của xã hội.", "Là điều kiện sinh hoạt vật chất và tinh thần của xã hội.", "Là tồn tại quan hệ giữa con người với nhau trong xã hội.", "Là sự tồn tại các hệ thống chính trị, kinh tế với nhau trong xã hội."], "ans": 0}, {"id": 177, "ch": 3, "q": "Trong tồn tại xã hội yếu tố nào là yếu tố quyết định?", "opts": ["Phương thức sản xuất.", "Điều kiện tự nhiên, hoàn cảnh địa lý.", "Dân số và mật độ dân số.", "Cả ba yếu tố có vai trò ngang nhau."], "ans": 0}, {"id": 178, "ch": 3, "q": "Những tri thức, những quan niệm của con người hình thành một cách trực tiếp trong các hoạt động trực tiếp hằng ngày nhưng chưa hệ thống hóa, chưa tổng hợp và khái quát hóa được gọi là gì?", "opts": ["Ý thức xã hội thông thường hay ý thức thường ngày.", "Ý thức lý luận hay ý thức khoa học.", "Tâm lý xã hội.", "Hệ tư tưởng."], "ans": 0}, {"id": 179, "ch": 3, "q": "Những tư tưởng, những quan điểm được tổng hợp, được hệ thống hóa và khái quát hóa thành các học thuyết xã hội dưới dạng các khái niệm, các phạm trù và các quy luật được gọi là gì?", "opts": ["Ý thức xã hội thông thường hay ý thức thường ngày.", "Ý thức lý luận hay ý thức khoa học.", "Tâm lý xã hội.", "Hệ tư tưởng."], "ans": 1}, {"id": 180, "ch": 3, "q": "Toàn bộ tư tưởng, tình cảm, tâm trạng, thói quen, nếp sống, nếp nghĩ, phong tục, tập quán, ước muốn,... của một người, một bộ phận xã hội hay của toàn thể xã hội hình thành dưới tác động trực tiếp của cuộc sống hằng ngày của họ và phản ánh cuộc sống đó được gọi là gì?", "opts": ["Ý thức xã hội thông thường hay ý thức thường ngày.", "Ý thức lý luận hay ý thức khoa học.", "Tâm lý xã hội.", "Hệ tư tưởng."], "ans": 2}, {"id": 181, "ch": 3, "q": "Kết quả của sự tổng kết, sự khái quát hóa các kinh nghiệm xã hội để hình thành nên những quan điểm, những tư tưởng về chính trị, pháp luật, triết học, đạo đức, nghệ thuật, tôn giáo,... được gọi là gì?", "opts": ["Ý thức xã hội thông thường hay ý thức thường ngày.", "Ý thức lý luận hay ý thức khoa học.", "Tâm lý xã hội.", "Hệ tư tưởng."], "ans": 3}, {"id": 182, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, mối quan hệ biện chứng giữa tồn tại xã hội và ý thức xã hội biểu hiện như thế nào?", "opts": ["Ý thức xã hội và tồn tại xã hội có vai trò ngang nhau.", "Cả hai tồn tại độc lập, không cái nào quyết định cái nào.", "Tồn tại xã hội quyết định ý thức xã hội đồng thời ý thức xã hội tác động trở lại tồn tại xã hội.", "Ý thức xã hội quyết định tồn tại xã hội đồng thời tồn tại xã hội tác động trở lại ý thức xã hội."], "ans": 2}, {"id": 183, "ch": 3, "q": "Theo quan điểm của chủ nghĩa duy vật lịch sử, con người là gì?", "opts": ["Là thực thể vật chất tự nhiên thuần túy.", "Là thực thể chính trị - xã hội.", "Là thực thể sinh học - xã hội.", "Là thực thể siêu tự nhiên, rất đặc biệt."], "ans": 2}, {"id": 184, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, hoạt động xã hội quan trọng nhất của con người là hoạt động nào?", "opts": ["Chính trị.", "Khoa học.", "Lao động sản xuất.", "Tái sản xuất ra chính con người."], "ans": 2}, {"id": 185, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, điều kiện tiên quyết, cần thiết và chủ yếu quyết định sự hình thành và phát triển của con người cả về phương diện sinh học lẫn phương diện xã hội là gì?", "opts": ["Lao động.", "Tư duy.", "Ngôn ngữ.", "Não bộ."], "ans": 0}, {"id": 186, "ch": 3, "q": "Theo quan điểm của chủ nghĩa duy vật lịch sử, bản chất của con người là gì?", "opts": ["Thiện.", "Ác.", "Không thiện, không ác (mang bản chất tự nhiên).", "Tổng hòa các quan hệ xã hội."], "ans": 3}, {"id": 187, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, thực chất của hiện tượng tha hóa con người là gì?", "opts": ["Là lao động của con người bị tha hóa.", "Là chức năng của con người bị tha hóa.", "Là sự tha hóa của nền chính trị.", "Là sự tha hóa về tư tưởng."], "ans": 0}, {"id": 188, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, hiện tượng tha hóa của con người diễn ra trong xã hội nào?", "opts": ["Trong mọi xã hội.", "Trong xã hội có phân chia giai cấp.", "Trong xã hội tư bản.", "Trong xã hội không có nhà nước."], "ans": 1}, {"id": 189, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, nguyên nhân gây nên hiện tượng tha hóa con người là gì?", "opts": ["Chế độ tư hữu về tư liệu sản xuất.", "Sự phát triển của các hình thái kinh tế - xã hội.", "Sự biến chất trong bản tính của con người.", "Sự cùng khổ của đời sống kinh tế."], "ans": 0}, {"id": 190, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, tha hoá con người được đẩy lên cao nhất trong xã hội nào?", "opts": ["Trong mọi xã hội, sự tha hóa là như nhau.", "Xã hội thiếu sự ổn định về kinh tế.", "Xã hội tư bản.", "Xã hội thiếu sự ổn định về chính trị."], "ans": 2}, {"id": 191, "ch": 3, "q": "Theo quan điểm của chủ nghĩa duy vật lịch sử, nội dung quan trọng hàng đầu trong việc giải phóng con người là gì?", "opts": ["Đấu tranh giai cấp để thay thế chế độ sở hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất và phương thức sản xuất tư bản chủ nghĩa, để giải phóng con người về phương diện chính trị.", "Khắc phục sự tha hóa của con người và biến lao động sáng tạo trở thành chức năng thực sự của con người.", "Đấu tranh giải phóng con người trên tất cả các nội dung và các phương diện: con người cá nhân, con người giai cấp, con người dân tộc, con người nhân loại,...", "Đấu tranh giải phóng con người trên tất cả các lĩnh vực: kinh tế, chính trị, văn hóa, xã hội..."], "ans": 0}, {"id": 192, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, giữa cá nhân và xã hội có quan hệ với nhau như thế nào? Chọn phương án sai.", "opts": ["Cá nhân và xã hội không tách rời nhau.", "Quan hệ cá nhân – xã hội là tất yếu, là tiền đề và điều kiện tồn tại và phát triển của cả cá nhân lẫn xã hội.", "Cá nhân và xã hội vừa thống nhất vừa mâu thuẫn.", "Cá nhân và xã hội thống nhất với nhau một cách tuyệt đối."], "ans": 3}, {"id": 193, "ch": 3, "q": "Theo quan điểm của chủ nghĩa duy vật lịch sử, quần chúng nhân dân gồm những ai?", "opts": ["Những người lao động sản xuất ra của cải vật chất và tinh thần.", "Toàn thể dân cư đang chống lại những kẻ áp bức, bóc lột thống trị và đối kháng với nhân dân.", "Những người đang có các hoạt động trong các lĩnh vực khác nhau, trực tiếp hoặc gián tiếp góp phần vào sự biến đổi xã hội.", "Cả ba phán đoán kia đều đúng."], "ans": 3}, {"id": 194, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, lực lượng căn bản, chủ chốt trong quần chúng nhân dân là ai?", "opts": ["Những người lao động sản xuất ra của cải vật chất và tinh thần cho xã hội.", "Nhóm dân cư đang chống lại những kẻ áp bức, bóc lột thống trị và đối kháng với nhân dân.", "Những người đang có các hoạt động trong lĩnh vực chính trị, trực tiếp hoặc gián tiếp góp phần vào sự biến đổi xã hội.", "Bộ phận dân cư phục tùng sự quản lý của nhà nước, đảm bảo sự phát triển hài hòa của xã hội."], "ans": 0}, {"id": 195, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, lực lượng cơ bản của xã hội, sản xuất ra toàn bộ của cải vật chất, là tiền đề và cơ sở cho sự tồn tại, vận động và phát triển của mọi xã hội trong mọi thời kỳ lịch sử là ai?", "opts": ["Vĩ nhân, lãnh tụ.", "Tầng lớp trí thức.", "Quần chúng nhân dân.", "Giai cấp thống trị."], "ans": 2}, {"id": 196, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, lực lượng nào là người sáng tạo, người gạn lọc, lưu giữ, truyền bá và phổ biến các giá trị tinh thần, làm cho nó được chọn lọc, được bảo tồn vĩnh viễn?", "opts": ["Vĩ nhân, lãnh tụ.", "Tầng lớp trí thức.", "Quần chúng nhân dân.", "Giai cấp thống trị."], "ans": 2}, {"id": 197, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, lãnh tụ xuất hiện từ đâu?", "opts": ["Từ trong phong trào đấu tranh của quần chúng nhân dân.", "Từ trong phong trào đấu tranh của giai cấp tiên tiến.", "Từ trong phong trào đấu tranh của giai cấp lãnh đạo.", "Từ trong phong trào đấu tranh của tầng lớp trí thức."], "ans": 0}, {"id": 198, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, lãnh tụ giữ vai trò gì trong lịch sử?", "opts": ["Chủ thể của lịch sử, lực lượng sáng tạo ra lịch sử.", "Thúc đẩy hoặc kìm hãm sự phát triển xã hội.", "Phân chia lợi ích cho các bộ phận quần chúng nhân dân.", "Cả ba phương án kia đều đúng."], "ans": 1}, {"id": 199, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, yếu tố nào là cầu nối, liên kết, là mắt xích quyết định, là động lực để quần chúng nhân dân và lãnh tụ thống nhất về ý chí và hành động?", "opts": ["Lợi ích.", "Hệ tư tưởng.", "Trình độ nhận thức.", "Nhiệm vụ chính trị."], "ans": 0}, {"id": 200, "ch": 3, "q": "Theo quan điểm triết học Mác – Lênin, mối quan hệ giữa quần chúng nhân dân và lãnh tụ thể hiện như thế nào?", "opts": ["Quần chúng nhân dân là lực lượng đóng vai trò quyết định đối với sự phát triển của lịch sử xã hội; Lãnh tụ là người dẫn dắt, định hướng cho phong trào, thúc đẩy phong trào phát triển.", "Lãnh tụ là người đóng vai trò quyết định đối với sự phát triển của lịch sử xã hội; Quần chúng nhân dân là lực lượng tham gia phong trào.", "Cả hai thống nhất biện chứng với nhau, có vai trò ngang nhau.", "Quần chúng nhân dân và lãnh tụ mâu thuẫn với nhau về lợi ích."], "ans": 0}];
+
+  let state = {
+    chapter: 'all',
+    count: '40',
+    mode: 'practice',
+    shuffleQ: true,
+    shuffleO: false,
+    questions: [],
+    answers: {},
+    flags: {},
+    submitted: false,
+    timerSeconds: 0,
+    timerInterval: null,
+    currentPage: 1,
+    pageSize: 20,
+    filter: 'all',
+    search: ''
+  };
+
+  // Setup selectors
+  function bindSelector(containerId, key) {
+    const el = document.getElementById(containerId);
+    el.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        el.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state[key] = btn.dataset.val;
+      });
+    });
+  }
+
+  bindSelector('chapterOptions', 'chapter');
+  bindSelector('countOptions', 'count');
+  bindSelector('modeOptions', 'mode');
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function prepareQuestions(customList = null) {
+    let pool = customList ? [...customList] : ALL_QUESTIONS.filter(q =>
+      state.chapter === 'all' ? true : String(q.ch) === state.chapter
+    );
+
+    if (!customList) {
+      if (state.shuffleQ) pool = shuffleArray(pool);
+      if (state.count !== 'all') {
+        pool = pool.slice(0, parseInt(state.count, 10));
+      }
+    }
+
+    return pool.map((item, idx) => {
+      let optsWithIdx = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
+      // Keep "Cả 3 phán đoán" / "Cả ba phương án" at the end even when shuffling options
+      if (state.shuffleO) {
+        const lastOpt = optsWithIdx[optsWithIdx.length - 1];
+        const isAllAbove = /cả (3|ba) (phán đoán|phương án)/i.test(lastOpt.text);
+        if (isAllAbove) {
+          const firstThree = shuffleArray(optsWithIdx.slice(0, 3));
+          optsWithIdx = [...firstThree, lastOpt];
+        } else {
+          optsWithIdx = shuffleArray(optsWithIdx);
+        }
+      }
+      const newAns = optsWithIdx.findIndex(o => o.isCorrect);
+      return {
+        ...item,
+        displayIndex: idx + 1,
+        opts: optsWithIdx.map(o => o.text),
+        ans: newAns
+      };
+    });
+  }
+
+  function startQuiz(customList = null) {
+    state.shuffleQ = document.getElementById('shuffleQuestions').checked;
+    state.shuffleO = document.getElementById('shuffleOptions').checked;
+    state.questions = prepareQuestions(customList);
+    state.answers = {};
+    state.flags = {};
+    state.submitted = false;
+    state.currentPage = 1;
+    state.filter = 'all';
+    state.search = '';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('filterSelect').value = 'all';
+
+    document.getElementById('setupScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    document.getElementById('headerStats').classList.remove('hidden');
+    document.getElementById('resultBanner').classList.add('hidden');
+    document.getElementById('submitBtn').classList.remove('hidden');
+
+    if (state.mode === 'practice') {
+      document.getElementById('liveScorePill').classList.remove('hidden');
+    } else {
+      document.getElementById('liveScorePill').classList.add('hidden');
+    }
+
+    setupTimer();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setupTimer() {
+    clearInterval(state.timerInterval);
+    const timerPill = document.getElementById('timerPill');
+    if (state.count === 'all' && state.mode === 'practice') {
+      timerPill.classList.add('hidden');
+      return;
+    }
+    timerPill.classList.remove('hidden');
+    const mins = state.count === '20' ? 15 : state.count === '40' ? 45 : state.count === '60' ? 60 : 90;
+    state.timerSeconds = mins * 60;
+    updateTimerDisplay();
+
+    state.timerInterval = setInterval(() => {
+      if (state.submitted) {
+        clearInterval(state.timerInterval);
+        return;
+      }
+      state.timerSeconds--;
+      updateTimerDisplay();
+      if (state.timerSeconds <= 0) {
+        clearInterval(state.timerInterval);
+        submitQuiz(true);
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(Math.max(0, state.timerSeconds) / 60);
+    const s = Math.max(0, state.timerSeconds) % 60;
+    document.getElementById('timerText').textContent =
+      `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function getFilteredQuestions() {
+    return state.questions.filter(q => {
+      if (state.search.trim()) {
+        const kw = state.search.toLowerCase();
+        const inQ = q.q.toLowerCase().includes(kw);
+        const inO = q.opts.some(o => o.toLowerCase().includes(kw));
+        if (!inQ && !inO) return false;
+      }
+      const userAns = state.answers[q.id];
+      if (state.filter === 'unanswered') return userAns === undefined;
+      if (state.filter === 'flagged') return !!state.flags[q.id];
+      if (state.filter === 'wrong') return userAns !== undefined && userAns !== q.ans;
+      return true;
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderNavGrid();
+    renderQuestions();
+  }
+
+  function updateStats() {
+    const total = state.questions.length;
+    const answeredCount = Object.keys(state.answers).length;
+    let correctCount = 0;
+    state.questions.forEach(q => {
+      if (state.answers[q.id] === q.ans) correctCount++;
+    });
+
+    document.getElementById('progressText').textContent = `${answeredCount}/${total}`;
+    document.getElementById('navSummary').textContent = `${answeredCount}/${total}`;
+    document.getElementById('liveScoreText').textContent = `${correctCount}/${answeredCount}`;
+  }
+
+  function renderNavGrid() {
+    const grid = document.getElementById('navGrid');
+    grid.innerHTML = '';
+    state.questions.forEach((q, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-dot';
+      btn.textContent = idx + 1;
+
+      const userAns = state.answers[q.id];
+      const reveal = state.submitted || (state.mode === 'practice' && userAns !== undefined);
+
+      if (reveal && userAns !== undefined) {
+        btn.classList.add(userAns === q.ans ? 'correct' : 'wrong');
+      } else if (userAns !== undefined) {
+        btn.classList.add('done');
+      }
+
+      if (state.flags[q.id]) btn.classList.add('flagged');
+
+      btn.addEventListener('click', () => {
+        state.filter = 'all';
+        state.search = '';
+        document.getElementById('filterSelect').value = 'all';
+        document.getElementById('searchInput').value = '';
+        state.currentPage = Math.floor(idx / state.pageSize) + 1;
+        renderQuestions();
+        setTimeout(() => {
+          const card = document.getElementById(`q-card-${q.id}`);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 40);
+      });
+
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    const filtered = getFilteredQuestions();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+    if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+    const start = (state.currentPage - 1) * state.pageSize;
+    const pageItems = filtered.slice(start, start + state.pageSize);
+
+    container.innerHTML = '';
+
+    if (pageItems.length === 0) {
+      container.innerHTML = `<div class="q-card" style="text-align:center;color:var(--text-muted);">Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.</div>`;
+    }
+
+    const letters = ['A', 'B', 'C', 'D'];
+
+    pageItems.forEach(q => {
+      const userAns = state.answers[q.id];
+      const reveal = state.submitted || (state.mode === 'practice' && userAns !== undefined);
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `q-card-${q.id}`;
+      if (userAns !== undefined) card.classList.add('answered');
+      if (reveal && userAns !== undefined) {
+        card.classList.add(userAns === q.ans ? 'is-correct' : 'is-wrong');
+      }
+
+      const header = document.createElement('div');
+      header.className = 'q-header';
+      header.innerHTML = `
+        <span class="q-badge">Câu ${q.displayIndex} • Chương ${q.ch} (Gốc #${q.id})</span>
+        <button type="button" class="flag-btn ${state.flags[q.id] ? 'flagged' : ''}">
+          ${state.flags[q.id] ? '🚩 Đã đánh dấu' : '🏳️ Đánh dấu'}
+        </button>
+      `;
+      header.querySelector('.flag-btn').addEventListener('click', () => {
+        state.flags[q.id] = !state.flags[q.id];
+        renderNavGrid();
+        renderQuestions();
+      });
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.q;
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'options-list';
+
+      q.opts.forEach((optText, oIdx) => {
+        const optEl = document.createElement('div');
+        optEl.className = 'opt-item';
+        if (reveal) optEl.classList.add('locked');
+
+        if (userAns === oIdx) optEl.classList.add('selected');
+        if (reveal) {
+          if (oIdx === q.ans) optEl.classList.add('correct');
+          else if (userAns === oIdx && userAns !== q.ans) optEl.classList.add('wrong');
+        }
+
+        optEl.innerHTML = `
+          <span class="opt-letter">${letters[oIdx]}</span>
+          <span>${optText}</span>
+        `;
+
+        optEl.addEventListener('click', () => {
+          if (state.submitted) return;
+          if (state.mode === 'practice' && state.answers[q.id] !== undefined) return;
+          state.answers[q.id] = oIdx;
+          renderAll();
+        });
+
+        optsDiv.appendChild(optEl);
+      });
+
+      card.appendChild(header);
+      card.appendChild(qText);
+      card.appendChild(optsDiv);
+
+      if (reveal) {
+        const fb = document.createElement('div');
+        if (userAns === q.ans) {
+          fb.className = 'feedback-msg ok';
+          fb.textContent = `✓ Chính xác! Đáp án đúng là ${letters[q.ans]}.`;
+        } else {
+          fb.className = 'feedback-msg err';
+          fb.textContent = userAns === undefined
+            ? `⚠️ Chưa trả lời. Đáp án đúng là ${letters[q.ans]}: ${q.opts[q.ans]}`
+            : `✕ Chưa chính xác. Đáp án đúng là ${letters[q.ans]}: ${q.opts[q.ans]}`;
+        }
+        card.appendChild(fb);
+      }
+
+      container.appendChild(card);
+    });
+
+    document.getElementById('pageInfo').textContent = `Trang ${state.currentPage} / ${totalPages} (${filtered.length} câu)`;
+    document.getElementById('prevPageBtn').disabled = state.currentPage <= 1;
+    document.getElementById('nextPageBtn').disabled = state.currentPage >= totalPages;
+  }
+
+  function submitQuiz(auto = false) {
+    if (state.submitted) return;
+    const unanswered = state.questions.length - Object.keys(state.answers).length;
+    if (!auto && unanswered > 0) {
+      const ok = confirm(`Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`);
+      if (!ok) return;
+    }
+    state.submitted = true;
+    clearInterval(state.timerInterval);
+
+    let correct = 0;
+    state.questions.forEach(q => {
+      if (state.answers[q.id] === q.ans) correct++;
+    });
+    const total = state.questions.length;
+    const score10 = ((correct / total) * 10).toFixed(2);
+
+    document.getElementById('finalScore').textContent = `${score10} / 10 điểm`;
+    document.getElementById('finalDetail').textContent =
+      `Bạn đã trả lời đúng ${correct} / ${total} câu (${Math.round((correct / total) * 100)}%).`;
+    document.getElementById('resultBanner').classList.remove('hidden');
+    document.getElementById('submitBtn').classList.add('hidden');
+
+    const wrongCount = total - correct;
+    const retryBtn = document.getElementById('retryWrongBtn');
+    if (wrongCount > 0) {
+      retryBtn.classList.remove('hidden');
+      retryBtn.textContent = `🔁 Ôn lại ${wrongCount} câu sai/chưa làm`;
+    } else {
+      retryBtn.classList.add('hidden');
+    }
+
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Event listeners
+  document.getElementById('startBtn').addEventListener('click', () => startQuiz());
+  document.getElementById('submitBtn').addEventListener('click', () => submitQuiz(false));
+  document.getElementById('backSetupBtn').addEventListener('click', () => {
+    clearInterval(state.timerInterval);
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('headerStats').classList.add('hidden');
+    document.getElementById('setupScreen').classList.remove('hidden');
+  });
+  document.getElementById('restartSetupBtn').addEventListener('click', () => {
+    document.getElementById('backSetupBtn').click();
+  });
+  document.getElementById('retryWrongBtn').addEventListener('click', () => {
+    const wrongOriginalIds = new Set(
+      state.questions.filter(q => state.answers[q.id] !== q.ans).map(q => q.id)
+    );
+    const wrongOriginals = ALL_QUESTIONS.filter(q => wrongOriginalIds.has(q.id));
+    startQuiz(wrongOriginals);
+  });
+  document.getElementById('searchInput').addEventListener('input', e => {
+    state.search = e.target.value;
+    state.currentPage = 1;
+    renderQuestions();
+  });
+  document.getElementById('filterSelect').addEventListener('change', e => {
+    state.filter = e.target.value;
+    state.currentPage = 1;
+    renderQuestions();
+  });
+  document.getElementById('prevPageBtn').addEventListener('click', () => {
+    if (state.currentPage > 1) {
+      state.currentPage--;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  document.getElementById('nextPageBtn').addEventListener('click', () => {
+    state.currentPage++;
+    renderQuestions();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
